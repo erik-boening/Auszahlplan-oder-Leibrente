@@ -10,6 +10,32 @@ Auf der Power-BI-Seite **Nettovergleich** stehen **38 vorberechnete Netto-Szenar
 
 **Modellrechnung, keine Anlage-, Steuer- oder Rechtsberatung.**
 
+## Vorschau
+
+<p align="center">
+<a href="Vorschau.pdf"><img src="Bilder/vorschau.gif" width="420" alt="Die elf Seiten der Analyse nacheinander"></a>
+<br>
+<sub>Die elf Seiten nacheinander: 1 bis 7 vor Steuern, 8 bis 11 nach Steuern. Ein Klick öffnet das PDF.</sub>
+</p>
+
+<details>
+<summary><b>Alle Seiten einzeln ansehen</b></summary>
+<br>
+<p align="center">
+<a href="Bilder/seite-1.png"><img src="Bilder/seite-1.png" width="260" alt="Seite 1: Langlebigkeit als Risiko der Auszahlungsphase"></a>
+<a href="Bilder/seite-2.png"><img src="Bilder/seite-2.png" width="260" alt="Seite 2: Zeitlicher Verlauf der monatlichen Leistungen"></a>
+<a href="Bilder/seite-3.png"><img src="Bilder/seite-3.png" width="260" alt="Seite 3: Vergleich der kumulierten Auszahlungen"></a>
+<a href="Bilder/seite-4.png"><img src="Bilder/seite-4.png" width="260" alt="Seite 4: Erwartete Barwerte je nach Lebenserwartung"></a>
+<a href="Bilder/seite-5.png"><img src="Bilder/seite-5.png" width="260" alt="Seite 5: Sensitivität gegenüber den Renditeannahmen"></a>
+<a href="Bilder/seite-6.png"><img src="Bilder/seite-6.png" width="260" alt="Seite 6: Zielkonflikte der Auszahlungsformen"></a>
+<a href="Bilder/seite-7.png"><img src="Bilder/seite-7.png" width="260" alt="Seite 7: Datengrundlage, Modellierung und Validierung"></a>
+<a href="Bilder/seite-8.png"><img src="Bilder/seite-8.png" width="260" alt="Seite 8: Auszahlplan oder Leibrente nach Steuern"></a>
+<a href="Bilder/seite-9.png"><img src="Bilder/seite-9.png" width="260" alt="Seite 9: Vergleich mit dem ersten Beitrag"></a>
+<a href="Bilder/seite-10.png"><img src="Bilder/seite-10.png" width="260" alt="Seite 10: Vorsprung des Auszahlplans nach Steuern"></a>
+<a href="Bilder/seite-11.png"><img src="Bilder/seite-11.png" width="260" alt="Seite 11: Wann die Leibrente beim Netto-Barwert vorn liegt"></a>
+</p>
+</details>
+
 ## Was sich einstellen lässt
 
 | Bereich | Möglichkeiten |
@@ -80,6 +106,7 @@ Leere Beträge kennzeichnen ungeklärte Steuerwerte, eine Folgenetto-Bewertung o
 | `Daten` | Sterbetafel 2023/2025 (Destatis), Auszug der Kohortensterbetafel 12621-0003, daraus Kohortentafel je Jahrgang und Prüfwerte, DAV 2004 R |
 | `Validierung` | Monatsgenaue Vergleichsrechnung in Python |
 | `Formeln` | TeX-Quellen der Formelbilder |
+| `Bilder`, `Vorschau.pdf` | Die elf Seiten als Bilder und als PDF |
 
 ## Modell
 
@@ -102,7 +129,7 @@ Der eigene Projektcode steht unter der [MIT-Lizenz](LICENSE). Für die Destatis-
 - [Tabelle 12621-0001](https://genesis.destatis.de/datenbank/online/statistic/12621/table/12621-0001), Sterbetafeln, Periodentafel 2023/2025. Liegt unverändert als `Daten/12621-0001_de_flat.csv` bei. Bearbeitet: Im Modell (Tabelle `Sterbetafel`) ab Alter 101 logistisch fortgeschrieben, optional mit jährlichem Rückgang der Sterblichkeit.
 - [Tabelle 12621-0003](https://genesis.destatis.de/datenbank/online/statistic/12621/table/12621-0003), Kohortensterbetafeln 1926–2026, drei Varianten, Stand 16.09.2026. Bearbeitet: `Daten/12621-0003_Auszug.csv` ist ein Auszug (Geburtsjahrgänge 1955 bis 1965, Alter 60 bis 100). `Daten/Kohortentafel.csv` und die Kohortenzeilen der Tabelle `Sterbetafel` enthalten daraus berechnete Sterbewahrscheinlichkeiten, hergeleitet aus den Lebenserwartungen und ab Alter 100 logistisch fortgeschrieben. `Daten/Kohortenpruefung.csv` vergleicht sie mit den amtlichen Lebenserwartungen.
 
-**DAV-Sterbetafel 2004 R.** Quelle: Deutsche Aktuarvereinigung e. V. (DAV), Sterbetafel DAV 2004 R, Aggregattafel, 1. und 2. Ordnung. Die Tafelwerte liegen in `Daten/dav_2004_r.csv` und in der Tabelle `Sterbetafel` des Modells. Die Rechte liegen bei der DAV.
+**DAV-Sterbetafel 2004 R.** Quelle: Deutsche Aktuarvereinigung e. V. (DAV), Sterbetafel DAV 2004 R, Aggregattafel, 1. und 2. Ordnung. Die Tafelwerte liegen in `Daten/dav_2004_r.csv` und in der Tabelle `Sterbetafel` des Modells. Sie werden hier nicht gewerblich verwendet. Die Rechte liegen bei der DAV; für eine andere, insbesondere gewerbliche Nutzung gelten deren Bedingungen.
 
 **Weitere Quellen**
 
