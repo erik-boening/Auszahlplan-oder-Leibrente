@@ -1,0 +1,79 @@
+/// Folie 9: Vorsprung des Auszahlplans nach Steuern je Variante, aus szenarien.csv. Quelle: Validierung/export_folien.py.
+table FolieVarianten
+	lineageTag: 2186ba21-db91-57f7-b5e0-a56e8f5bf6a6
+
+	measure 'Folie Vorsprung zu Lebzeiten' = SUM ( FolieVarianten[Vorsprung_Lebzeiten] )
+		formatString: #,0" €"
+		lineageTag: 7a172a76-ec0f-58f0-9296-8f801e46ed98
+
+	measure 'Folie Vorsprung bei Erben' = SUM ( FolieVarianten[Vorsprung_Erben] )
+		formatString: #,0" €"
+		lineageTag: 288328fd-6493-5332-bc37-82565c827032
+
+	measure 'Folie Vorsprung Single' = CALCULATE ( SUM ( FolieVarianten[Vorsprung_Lebzeiten] ), FolieVarianten[Nr] = 1 )
+		formatString: #,0" €"
+		lineageTag: f88dcd73-6a1c-57dd-9089-f3965588e244
+
+	measure 'Folie Vorsprung Ehepaar ohne Partnereinkommen' = CALCULATE ( SUM ( FolieVarianten[Vorsprung_Lebzeiten] ), FolieVarianten[Nr] = 6 )
+		formatString: #,0" €"
+		lineageTag: e7f07fc1-7ec5-5572-bcc1-c0e3b9190313
+
+	measure 'Folie Vorsprung Single mit Erben' = CALCULATE ( SUM ( FolieVarianten[Vorsprung_Gesamt] ), FolieVarianten[Nr] = 1 )
+		formatString: #,0" €"
+		lineageTag: ef23392c-b593-5d5b-b470-5dba78a52b5f
+
+	column Nr
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cfdcb0b-dd57-56a1-88eb-59156ed91687
+		summarizeBy: none
+		sourceColumn: Nr
+
+	column Variante
+		dataType: string
+		lineageTag: ab671a40-2a44-51dc-9af2-639bd5c2cc8e
+		summarizeBy: none
+		sourceColumn: Variante
+		sortByColumn: Nr
+
+	column Szenario
+		dataType: string
+		lineageTag: 6b9a2496-b9c2-513c-9a4a-9ad580619c2d
+		summarizeBy: none
+		sourceColumn: Szenario
+
+	column Vorsprung_Lebzeiten
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 0753c3f2-b332-59c0-aacd-383172fc8b17
+		summarizeBy: none
+		sourceColumn: Vorsprung_Lebzeiten
+
+	column Vorsprung_Erben
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 6c77b3a7-0c77-587b-840b-09293b731909
+		summarizeBy: none
+		sourceColumn: Vorsprung_Erben
+
+	column Vorsprung_Gesamt
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 0e3c8fee-313b-5bca-bd76-f7b0445c5d63
+		summarizeBy: none
+		sourceColumn: Vorsprung_Gesamt
+
+	partition FolieVarianten = m
+		mode: import
+		source =
+				let
+				    Daten = Json.Document(Binary.Decompress(Binary.FromText(Text.Combine({
+				    "fdLNSgMxEAfwVwl7NQyZJJuPo0IVBREqnkoPKcTuYhtlmyL06PP4VD6JE6u7W9p6TSa/zPyT2Qx59dim5SpypgUIIdjXxyebtOnldb2OqeKVQDaNz7GLaVdxg8qDkdwZqUA7jtoaBTjnMzlA8gwk2W1qwiJ2fxWTpymRzjgQOJC19gjak6kG054xVW/akVkr7cHqwVTeKpCSTM2rSRPfQuj6iS9Go5OpCNlXHBXsG5ZegB/h1K8GXfD6FC4PcDzGD9Kw3oCx4zRoG2vCzSm8d+Wx+0taJSzoccBeCXAlYMurhyZFdrnKsdvElFdhk7dpuVnE3IUludKz/yuMoobHuEAPtSPc8WpKByJbt5mhYHehoU/EbkIXUm7jLraZLkDsV/oiUmtN38pxq5UCv39AC2iI9WNWnmXlwMqedWhsSVc64cEpjqKwJVwUvLoPKbFNDjmz6y5sy/SCXcX32JWJWdkmQlF4Px1pU4M3XGJ5Mq/n828="
+				}), BinaryEncoding.Base64), Compression.Deflate)),
+				    Tabelle = Table.FromRows(Daten, {"Nr", "Variante", "Szenario", "Vorsprung_Lebzeiten", "Vorsprung_Erben", "Vorsprung_Gesamt"}),
+				    Typen = Table.TransformColumnTypes(Tabelle, {{"Nr", Int64.Type}, {"Variante", type text}, {"Szenario", type text}, {"Vorsprung_Lebzeiten", type number}, {"Vorsprung_Erben", type number}, {"Vorsprung_Gesamt", type number}}, "en-US")
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

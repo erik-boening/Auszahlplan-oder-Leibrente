@@ -3,7 +3,7 @@
   "name": "aa0fdbeff61c83399a1a",
   "position": {
     "x": 50,
-    "y": 216,
+    "y": 256,
     "z": 22000,
     "height": 166,
     "width": 314,
@@ -208,7 +208,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Leibrente, Frauen'"
+                  "Value": "'Frauen (Kohorte V2)'"
                 }
               }
             },
@@ -253,7 +253,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Leibrente, Frauen'"
+                  "Value": "'Erwarteter Barwert der Leibrente zu Lebzeiten in % des Startkapitals für Frauen (Destatis-Kohortentafel, Variante 2)'"
                 }
               }
             }

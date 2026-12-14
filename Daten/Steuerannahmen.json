@@ -1,0 +1,96 @@
+{
+  "rechtsstand": "2026-12-11",
+  "einheiten": {
+    "Geld": "nominale EUR", "Zinsen": "Dezimalzahl je Jahr", "Monat": "1 bis 12 in Eingaben, ab 0 relativ zum Beginn in Detaildaten",
+    "Wahrscheinlichkeit": "Dezimalzahl, unbedingte Pfadwahrscheinlichkeit, einmal je Pfad in pfade.csv"
+  },
+  "standard": {
+    "startjahr": 2027, "startmonat": 1, "startalter": 65, "planende": 85, "kapital": 100000,
+    "diskont": 0.025, "bewertungstafel": "Kohorte V2", "trend": 0, "person": "Frau",
+    "planrendite": 0.025, "rentenverzinsung": 0.025, "renditepfad": "Konstant", "entnahmequote": 1,
+    "garantie": 0, "inhaber": "40k", "empfaenger": "40k", "ansparprofil": "Referenz",
+    "kind_startalter": 30, "plan_todesfall": "NEU_KIND", "rentengarantie_fall": "NEU_GARANTIE", "zuordnung": "Depotquote",
+    "veranlagung_todesjahr": "einzeln", "steueraufschub_monate": 0,
+    "altersentlastung": true, "aeb_uebrige_einkuenfte": 0, "veranlagung": "einzeln",
+    "partner_geschlecht": "Mann", "partner_startalter": 65, "gesamtrente": 1.0
+  },
+  "quellen_und_annahmen": {
+    "bewertung": "Ab v13 Standard: Destatis-Kohortentafel 2026, Variante 2 (Mittel). Seit v13.2 aus der amtlichen Tabelle 12621-0003: q je Alter aus e(x), eine Tafel je Geburtsjahrgang 1957 bis 1962 (Daten/Kohortentafel.csv, Daten/Kohortenpruefung.csv, Validierung/kohorte.py). Partner mit Kohortentafel: Startalter 65 bis 70. trend wirkt nur bei bewertungstafel = Bevölkerung. Partnersterblichkeit mit derselben Variante. Die Tarifierung bleibt bei DAV 2004 R 1. Ordnung.",
+    "gesamtrente": "Gesamtrente laut Angebot in Prozent der Garantierente: anfängliche Überschussrente einschließlich Risiko- und Kostenüberschüssen. Wirkt auf alle Rentenzahlungen, auch auf Garantiezeitzahlungen an Erben. Die Dynamik aus rentenverzinsung kommt hinzu. 1,0 = Start mit der Garantierente wie bis v12. Nicht garantiert.",
+    "brutto": "v10 ab Modellbeginn, monatlich vorschüssig. DAV 1. Ordnung für Tarifierung. Bewertungssterblichkeit unabhängig wählbar. Zielalter 121 einschließlich letztem Altersjahr. Nenner und Neufestlegung wie v10.",
+    "kalender": "Jan 2027 ist Modellannahme. Regelzahlungen am 1., Tod nach dieser Zahlung und vor der nächsten. Terminalzahlung am 85. Geburtstag (v10), mit ausdrücklich unterstellter vertraglich fälliger Schlussauszahlung ohne zusätzliche Rate. Erbenauszahlung im Todesmonat am Monatsende, ohne Bearbeitungsdauer als Standard.",
+    "steuern": "Tarif § 32a Stand 2026 für 2027 nach geltendem Gesetz und nominal konstant fortgeschrieben. Reformvorschlag 21/8235 ist zum Prüfstand im Verfahren. Sonstiges zvE nach bereits verbrauchtem Werbungskostenabzug gemäß § 9a, Grundtarif oder bei Zusammenveranlagung Splittingtarif. Einkommensteuer als Kern ohne Soli, KiSt, Progressionsvorbehalt, Verlustvorträge oder Sozialabgaben. Zahlung der Mehrsteuer am 31.12. des Zuflussjahres, optional später. Für Sterbejahr bleibt das eingegebene übrige zvE unverändert, kann per Jahresprofil vorgegeben werden.",
+    "altersentlastung": "§ 24a auf Leistungen an den Inhaber nach § 22 Nr. 5 Satz 1. Jahrgang = Startjahr − Startalter, Geburtstag nicht am 1. Januar, damit 2027 erstmals 12,4 %, höchstens 589 EUR, lebenslang fest. aeb_uebrige_einkuenfte nennt begünstigte übrige Einkünfte (z. B. Vermietung), die den Höchstbetrag zuerst verbrauchen. Gesetzliche Rente und Versorgungsbezüge zählen nicht. Kinder und andere Empfänger im Modell unter 64, daher kein Abzug.",
+    "paar": "Bei veranlagung = zusammen gilt für die Leistungen des Inhabers je Kalenderjahr der Erwartungswert über den Partnerstatus: Partner lebt am 1. Januar = Zusammenveranlagung mit gemeinsamem übrigem zvE und Splittingtarif. Partner im Vorjahr verstorben = Witwensplitting nach § 32a Abs. 6 Nr. 1 mit dem zvE verwitwet. Früher verstorben = Grundtarif mit dem zvE verwitwet. Partnersterblichkeit wie Bewertungstafel, unabhängig vom Inhaber. Todesjahr des Partners mit gemeinsamem zvE angesetzt. Keine Hinterbliebenenrente des Partners modelliert, sie kann im Profil verwitwet ergänzt werden.",
+    "nachlass": "Freibetrag verfügbar, Erbschaftsteuer modelliert mit null. Kind besitzt Altersmerkmal unter 60 für den Referenzplan. Direktauszahlung mit dokumentiertem Förderabzug oder begünstigte Ehepartnerübertragung je Szenario. Bei Übertragung kein Zielzahlungsplan und daher kein vergleichbarer Netto-Gesamtbarwert, solange übertragene Beträge vorhanden sein können.",
+    "ansparphase": "25 Beitragsjahre 2002 bis 2026. Unmittelbar berechtigt, Eigenbeiträge jährlich bis zum jeweiligen Förderhöchstbetrag abzüglich Zulagen aufgefüllt. Bei jedem Jahr historischer Grundtarif. Kinderzulage bei zugeordneter Kindergeldberechtigung. Ersparnis aus § 10a über die Zulage hinaus wird außerhalb des Vertrags vereinnahmt. Jahresendbuchung Beitrag und Zulage ohne Buchungsverzug. Kosten als Anteil am vor Einzahlung vorhandenen Guthaben nach Bruttorendite, ohne Abschlusspauschale.",
+    "kalibrierung": "3 Prozent Bruttorendite und 0,6 Prozent Kosten jährlich als Vergleich. Zweite Rechnung kalibriert konstante Bruttorendite auf 100.000 EUR. Modellgrenze für Bericht 8 Prozent brutto, keine historische oder produktspezifische Renditebehauptung.",
+    "zuordnung": "Keine Anbieterabrechnung. Depotquote reduziert jede Restförderkomponente proportional zur Bruttoentnahme relativ zum Depot vor Auszahlung. Zeitquote nutzt stattdessen den Anteil verbleibender regulärer Monate. Beide sind synthetische Näherungen mit null nach Planende, keine Vorschrift. Tatsächliche Zuordnungen je Todesmonat können in anbieterabrechnung vorgegeben werden.",
+    "tarifquelle": "https://www.gesetze-im-internet.de/estg/__32a.html",
+    "historische_tarife": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/Broschueren_Bestellservice/datensammlung-zur-steuerpolitik-2026.pdf?__blob=publicationFile&v=4#page=30",
+    "foerderstaffel": "https://www.bundestag.de/resource/blob/409724/a54ef7811aadb08995ab5db55bcd0afa/wf-iv-014-06-pdf-data.pdf#page=11",
+    "foerderrecht": ["https://www.gesetze-im-internet.de/estg/__10a.html", "https://www.gesetze-im-internet.de/estg/__84.html", "https://www.gesetze-im-internet.de/estg/__85.html", "https://www.gesetze-im-internet.de/estg/__86.html"],
+    "tarifentwurf": "https://dip.bundestag.de/vorgang/einkommensteuerreformgesetz-2027/338787"
+  },
+  "einkommen_auszahlung": {
+    "20k": {"standard": 20000}, "40k": {"standard": 40000}, "70k": {"standard": 70000},
+    "wechsel": {"standard": 40000, "jahre": {"2027": 70000, "2047": 20000}}
+  },
+  "einkommen_paar": {
+    "40k+40k": {"gemeinsam": {"standard": 80000}, "verwitwet": {"standard": 40000}},
+    "40k+20k": {"gemeinsam": {"standard": 60000}, "verwitwet": {"standard": 40000}},
+    "40k+0": {"gemeinsam": {"standard": 40000}, "verwitwet": {"standard": 40000}}
+  },
+  "einkommen_empfaenger": {
+    "20k": {"standard": 20000}, "40k": {"standard": 40000}, "70k": {"standard": 70000}
+  },
+  "anspar": {
+    "beginn": 2002, "ende": 2026, "kosten": 0.006, "vergleichsrendite": 0.03, "renditegrenze": 0.08,
+    "profile": {
+      "Referenz": {"zve": {"standard": 40000}, "kinder": []},
+      "Ein Kind": {"zve": {"standard": 40000}, "kinder": [{"geburt": 2009, "von": 2009, "bis": 2026}]},
+      "Hohes Einkommen": {"zve": {"standard": 70000}, "kinder": []}
+    }
+  },
+  "anbieterabrechnung": {},
+  "szenarien": {
+    "01 Referenz": {},
+    "02 Inhaber 20.000 EUR": {"inhaber": "20k"},
+    "03 Inhaber 70.000 EUR": {"inhaber": "70k"},
+    "04 Kind 20.000 EUR": {"empfaenger": "20k"},
+    "05 Kind 70.000 EUR": {"empfaenger": "70k"},
+    "06 Beginn Juli": {"startmonat": 7},
+    "07 Früher Einbruch": {"renditepfad": "Einbruch zu Beginn"},
+    "08 Später Einbruch": {"renditepfad": "Einbruch spät"},
+    "09 Planrendite minus 2 %": {"planrendite": -0.02},
+    "10 Rente ohne Überschüsse": {"rentenverzinsung": 0.01},
+    "11 Garantie 10 Jahre": {"garantie": 10},
+    "12 Garantie 20 Jahre": {"garantie": 20},
+    "13 Ehevertrag / Einzel": {"plan_todesfall": "EHE_TRANSFER"},
+    "14 Ehevertrag / Splitting im Todesjahr": {"plan_todesfall": "EHE_TRANSFER", "veranlagung_todesjahr": "splitting"},
+    "15 Förderung mit Kind": {"ansparprofil": "Ein Kind"},
+    "16 Förderung bei 70.000 EUR": {"ansparprofil": "Hohes Einkommen"},
+    "17 Zuordnung nach Zeitquote": {"zuordnung": "Zeitquote"},
+    "18 Altvertrag / Garantie offen": {"garantie": 10, "rentengarantie_fall": "ALT_GARANTIE"},
+    "19 Übriges Einkommen im Jahresprofil": {"inhaber": "wechsel"},
+    "20 Bewertung Mann": {"person": "Mann"},
+    "21 Bewertungsbasis DAV 2. Ordnung": {"bewertungstafel": "DAV 2. Ordnung"},
+    "22 Null Diskont": {"diskont": 0},
+    "23 Planrendite minus 1 %": {"planrendite": -0.01},
+    "24 Planrendite 0 %": {"planrendite": 0},
+    "25 Planrendite 1 %": {"planrendite": 0.01},
+    "26 Auszahlplan bis 100 / 5,5 %": {"planende": 100, "planrendite": 0.055, "rentenverzinsung": 0.01, "kind_startalter": 20},
+    "27 Altplan ohne belegte Umstellung": {"plan_todesfall": "ALT_PLAN_UNGEKLAERT"},
+    "28 Planrendite 2,4 % / Progression": {"planrendite": 0.024},
+    "29 Ohne Altersentlastungsbetrag": {"altersentlastung": false},
+    "30 Ehepaar 40.000 + 40.000 EUR": {"veranlagung": "zusammen", "paar": "40k+40k"},
+    "31 Ehepaar 40.000 + 20.000 EUR": {"veranlagung": "zusammen", "paar": "40k+20k"},
+    "32 Ehepaar 40.000 + 0 EUR": {"veranlagung": "zusammen", "paar": "40k+0"},
+    "33 Ehepaar 40.000 + 20.000 EUR / Übertragung": {"veranlagung": "zusammen", "paar": "40k+20k", "plan_todesfall": "EHE_TRANSFER"},
+    "34 Bewertung Periodentafel (bis v12)": {"bewertungstafel": "Bevölkerung"},
+    "35 Bewertung Kohorte V1 (niedrig)": {"bewertungstafel": "Kohorte V1"},
+    "36 Bewertung Kohorte V3 (hoch)": {"bewertungstafel": "Kohorte V3"},
+    "37 Gesamtrente 110 % laut Angebot": {"gesamtrente": 1.1},
+    "38 Plan und Rente 1 %": {"planrendite": 0.01, "rentenverzinsung": 0.01}
+  }
+}

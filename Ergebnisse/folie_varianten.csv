@@ -1,0 +1,11 @@
+﻿Nr,Variante,Szenario,Vorsprung_Lebzeiten,Vorsprung_Erben,Vorsprung_Gesamt
+1,"Single, 40.000 € Einkommen",01 Referenz,6139.62,8623.48,14763.10
+2,"Single, 20.000 € Einkommen",02 Inhaber 20.000 EUR,6868.01,8623.48,15491.49
+3,"Single, 70.000 € Einkommen",03 Inhaber 70.000 EUR,5349.74,8623.48,13973.22
+4,"Ehepaar, 40.000 + 40.000 €",30 Ehepaar 40.000 + 40.000 EUR,6290.94,8623.48,14914.42
+5,"Ehepaar, 40.000 + 20.000 €",31 Ehepaar 40.000 + 20.000 EUR,6796.67,8623.48,15420.15
+6,"Ehepaar, 40.000 + 0 €",32 Ehepaar 40.000 + 0 EUR,7307.41,8623.48,15930.89
+7,Ohne Altersentlastungsbetrag,29 Ohne Altersentlastungsbetrag,6396.10,8623.48,15019.58
+8,Rente mit 10 Jahren Garantiezeit,11 Garantie 10 Jahre,6543.18,7433.98,13977.16
+9,Rente mit 20 Jahren Garantiezeit,12 Garantie 20 Jahre,8167.67,2809.83,10977.50
+10,Mann statt Frau,20 Bewertung Mann,8330.98,13465.96,21796.94

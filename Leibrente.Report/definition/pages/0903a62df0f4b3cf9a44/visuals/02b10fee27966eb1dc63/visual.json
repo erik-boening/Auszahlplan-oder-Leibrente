@@ -5,7 +5,7 @@
     "x": 44,
     "y": 28,
     "z": 21000,
-    "height": 184,
+    "height": 218,
     "width": 992,
     "tabOrder": 21000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Im Erwartungswert kostet der Langlebigkeitsschutz Geld",
+                    "value": "Ob sich die Leibrente lohnt, hängt an der Lebenserwartung",
                     "textStyle": {
                       "fontSize": "18pt",
                       "color": "#197278",
@@ -32,9 +32,22 @@
               {
                 "textRuns": [
                   {
-                    "value": "Erwartete Barwerte: zu Lebzeiten und als Nachlass",
+                    "value": "Erwartete Barwerte je nach Lebenserwartung",
                     "textStyle": {
                       "fontSize": "36pt",
+                      "color": "#12263A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Erwarteter Barwert der Leibrente zu Lebzeiten in % des Startkapitals",
+                    "textStyle": {
+                      "fontSize": "18pt",
                       "color": "#12263A",
                       "fontWeight": "bold"
                     }

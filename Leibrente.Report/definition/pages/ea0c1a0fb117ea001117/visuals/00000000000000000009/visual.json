@@ -1,0 +1,255 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "00000000000000000009",
+  "position": {
+    "x": 20,
+    "y": 1002,
+    "z": 9000,
+    "height": 144,
+    "width": 1396,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Todesalter"
+                }
+              },
+              "queryRef": "NettoTod.Todesalter",
+              "nativeQueryRef": "Todesalter",
+              "displayName": "Tod mit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Produkt"
+                }
+              },
+              "queryRef": "NettoTod.Produkt",
+              "nativeQueryRef": "Produkt",
+              "displayName": "Produkt"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Empfaenger"
+                }
+              },
+              "queryRef": "NettoTod.Empfaenger",
+              "nativeQueryRef": "Empfaenger",
+              "displayName": "Empfänger"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Brutto_Tod"
+                }
+              },
+              "queryRef": "NettoTod.Brutto_Tod",
+              "nativeQueryRef": "Brutto_Tod",
+              "displayName": "Brutto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Beitragsbasis"
+                }
+              },
+              "queryRef": "NettoTod.Beitragsbasis",
+              "nativeQueryRef": "Beitragsbasis",
+              "displayName": "Eigenbeiträge"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Zulagen"
+                }
+              },
+              "queryRef": "NettoTod.Zulagen",
+              "nativeQueryRef": "Zulagen",
+              "displayName": "Zulagenabzug"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Steuervorteil"
+                }
+              },
+              "queryRef": "NettoTod.Steuervorteil",
+              "nativeQueryRef": "Steuervorteil",
+              "displayName": "Fördervorteil"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Steuerbasis"
+                }
+              },
+              "queryRef": "NettoTod.Steuerbasis",
+              "nativeQueryRef": "Steuerbasis",
+              "displayName": "Steuerbasis"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Mehrsteuer"
+                }
+              },
+              "queryRef": "NettoTod.Mehrsteuer",
+              "nativeQueryRef": "Mehrsteuer",
+              "displayName": "Mehr-ESt"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Netto_Barzahlungen"
+                }
+              },
+              "queryRef": "NettoTod.Netto_Barzahlungen",
+              "nativeQueryRef": "Netto_Barzahlungen",
+              "displayName": "Netto bar (Summe)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "BW_Empfaenger"
+                }
+              },
+              "queryRef": "NettoTod.BW_Empfaenger",
+              "nativeQueryRef": "BW_Empfaenger",
+              "displayName": "Netto-BW Beginn"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Uebertragung"
+                }
+              },
+              "queryRef": "NettoTod.Uebertragung",
+              "nativeQueryRef": "Uebertragung",
+              "displayName": "Übertragung am Todestag"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "NettoTod.Status",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Todesfall im ersten Monat des gezeigten Alters · Abzüge und Werte (€)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

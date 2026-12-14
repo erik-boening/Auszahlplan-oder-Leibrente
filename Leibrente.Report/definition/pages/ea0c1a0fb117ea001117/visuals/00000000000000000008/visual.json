@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "00000000000000000008",
+  "position": {
+    "x": 724,
+    "y": 746,
+    "z": 8000,
+    "height": 242,
+    "width": 692,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Todesalter"
+                }
+              },
+              "queryRef": "NettoTod.Todesalter",
+              "nativeQueryRef": "Todesalter",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Vertragsbestand am Todestag"
+                }
+              },
+              "queryRef": "NettoTod.Vertragsbestand am Todestag",
+              "nativeQueryRef": "Vertragsbestand am Todestag",
+              "displayName": "Bestand im Zielvertrag"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ehepartnerübertragung je Todesalter · Betrag am Todestag (€)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

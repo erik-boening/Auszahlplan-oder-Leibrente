@@ -5,7 +5,7 @@
     "x": 268,
     "y": 776,
     "z": 104000,
-    "height": 410,
+    "height": 500,
     "width": 996,
     "tabOrder": 104000
   },
@@ -177,19 +177,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Werte je Alter'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }

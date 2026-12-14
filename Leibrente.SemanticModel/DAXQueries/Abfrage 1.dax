@@ -1,0 +1,23 @@
+EVALUATE
+UNION (
+    ROW ( "Prüfung", "01 Brutto-Sollwerte", "Ist", [Prüfergebnis], "Soll", "Alle Kontrollwerte stimmen" ),
+    ROW ( "Prüfung", "02 Szenarien", "Ist", FORMAT ( COUNTROWS ( NettoSzenario ), "0" ), "Soll", "38" ),
+    ROW ( "Prüfung", "03 Referenz Plan 2027", "Ist", FORMAT ( CALCULATE ( [Plan netto], NettoSzenario[Szenario] = "01 Referenz", NettoJahr[Jahr] = 2027 ), "0.00", "de-DE" ), "Soll", "3570,00" ),
+    ROW ( "Prüfung", "04 Referenz Rente 2027", "Ist", FORMAT ( CALCULATE ( [Rente netto], NettoSzenario[Szenario] = "01 Referenz", NettoJahr[Jahr] = 2027 ), "0.00", "de-DE" ), "Soll", "2795,27" ),
+    ROW ( "Prüfung", "05 Referenz kum. Plan 2047", "Ist", FORMAT ( CALCULATE ( [Plan kumuliert], NettoSzenario[Szenario] = "01 Referenz", NettoJahr[Jahr] = 2047 ), "0.00", "de-DE" ), "Soll", "91211,22" ),
+    ROW ( "Prüfung", "06 Netto-BW Kind mit 70", "Ist", FORMAT ( CALCULATE ( [Plan Todesfall-BW], NettoSzenario[Szenario] = "01 Referenz", NettoTod[Todesalter] = 70 ), "0.00", "de-DE" ), "Soll", "47610,85" ),
+    ROW ( "Prüfung", "07 Zielvertrag mit 70", "Ist", FORMAT ( CALCULATE ( [Vertragsbestand am Todestag], NettoSzenario[Szenario] = "13 Ehevertrag / Einzel", NettoTod[Todesalter] = 70 ), "0.00", "de-DE" ), "Soll", "85371,06" ),
+    ROW ( "Prüfung", "08 Break-even 2,4 %", "Ist", CALCULATE ( [Netto-Break-even], NettoSzenario[Szenario] = "28 Planrendite 2,4 % / Progression" ), "Soll", "2053" ),
+    ROW ( "Prüfung", "09 Altgarantie offen", "Ist", IF ( ISBLANK ( CALCULATE ( [Rente Todesfall-BW], NettoSzenario[Szenario] = "18 Altvertrag / Garantie offen", NettoTod[Todesalter] = 70 ) ), "leer", "Zahl" ), "Soll", "leer" ),
+    ROW ( "Prüfung", "10 Ohne AEB Plan 2027", "Ist", FORMAT ( CALCULATE ( [Plan netto], NettoSzenario[Szenario] = "29 Ohne Altersentlastungsbetrag", NettoJahr[Jahr] = 2027 ), "0.00", "de-DE" ), "Soll", "3374,00" ),
+    ROW ( "Prüfung", "11 Ehepaar 40+20 Plan 2027", "Ist", FORMAT ( CALCULATE ( [Plan netto], NettoSzenario[Szenario] = "31 Ehepaar 40.000 + 20.000 EUR", NettoJahr[Jahr] = 2027 ), "0.00", "de-DE" ), "Soll", "3740,00" ),
+    ROW ( "Prüfung", "12 Referenz Rente BW (Kohorte V2)", "Ist", FORMAT ( CALCULATE ( [Rente BW zu Lebzeiten], NettoSzenario[Szenario] = "01 Referenz" ), "0.00", "de-DE" ), "Soll", "55098,47" ),
+    ROW ( "Prüfung", "13 Periodentafel Rente BW (bis v12)", "Ist", FORMAT ( CALCULATE ( [Rente BW zu Lebzeiten], NettoSzenario[Szenario] = "34 Bewertung Periodentafel (bis v12)" ), "0.00", "de-DE" ), "Soll", "52285,68" ),
+    ROW ( "Prüfung", "14 Gesamtrente 110 % Rente BW", "Ist", FORMAT ( CALCULATE ( [Rente BW zu Lebzeiten], NettoSzenario[Szenario] = "37 Gesamtrente 110 % laut Angebot" ), "0.00", "de-DE" ), "Soll", "60408,85" ),
+    ROW ( "Prüfung", "15 Brutto-BW Rente Kohorte V2 (DAX)", "Ist", FORMAT ( CALCULATE ( [BW Rente zu Lebzeiten], 'Geschlecht'[Geschlecht] = "Frau", 'P Sterblichkeit'[Sterblichkeit] = "Kohorte V2" ), "0", "de-DE" ), "Soll", "76646" ),
+    ROW ( "Prüfung", "16 Seite 4 Kohorte V2 (Export)", "Ist", FORMAT ( CALCULATE ( SUM ( LebenserwartungTafel[Rente_BW] ), LebenserwartungTafel[Nr] = 3 ), "0", "de-DE" ), "Soll", "76646" ),
+    ROW ( "Prüfung", "17 Sterbetafel Zeilen", "Ist", FORMAT ( COUNTROWS ( Sterbetafel ), "0" ), "Soll", "2394" ),
+    ROW ( "Prüfung", "18 Überleben bis 90, Kohorte V2, Beginn mit 70", "Ist", FORMAT ( CALCULATE ( [S], 'Geschlecht'[Geschlecht] = "Frau", 'P Sterblichkeit'[Sterblichkeit] = "Kohorte V2", 'P Startalter'[Startalter] = 70, 'Alter'[Alter] = 90 ), "0.0000", "de-DE" ), "Soll", "0,4439" ),
+    ROW ( "Prüfung", "19 Plan und Rente 1 % Vorsprung", "Ist", FORMAT ( CALCULATE ( [Plan BW zu Lebzeiten] - [Rente BW zu Lebzeiten], NettoSzenario[Szenario] = "38 Plan und Rente 1 %" ), "0.00", "de-DE" ), "Soll", "7247,68" )
+)
+ORDER BY [Prüfung]

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "00000000000000000005",
+  "position": {
+    "x": 725,
+    "y": 254,
+    "z": 5000,
+    "height": 298,
+    "width": 691,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoJahr"
+                    }
+                  },
+                  "Property": "Jahr"
+                }
+              },
+              "queryRef": "NettoJahr.Jahr",
+              "nativeQueryRef": "Jahr",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoJahr"
+                    }
+                  },
+                  "Property": "Plan kumuliert"
+                }
+              },
+              "queryRef": "NettoJahr.Plan kumuliert",
+              "nativeQueryRef": "Plan kumuliert",
+              "displayName": "Auszahlplan"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoJahr"
+                    }
+                  },
+                  "Property": "Rente kumuliert"
+                }
+              },
+              "queryRef": "NettoJahr.Rente kumuliert",
+              "nativeQueryRef": "Rente kumuliert",
+              "displayName": "Leibrente"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Kumuliert bis Jahresende (€)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

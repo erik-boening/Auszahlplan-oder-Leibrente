@@ -1,0 +1,13 @@
+﻿Nr,Gruppe,Variante,Szenario,Vorsprung
+1,Rendite,Planrendite −2 %,09 Planrendite minus 2 %,-12225.93
+2,Rendite,Planrendite −1 %,23 Planrendite minus 1 %,-8842.53
+3,Rendite,Planrendite 0 %,24 Planrendite 0 %,-5111.00
+4,Rendite,Planrendite 1 %,25 Planrendite 1 %,-1019.60
+5,Rendite,Plan und Rente je 1 %,38 Plan und Rente 1 %,7247.68
+6,Rendite,"Planrendite 2,4 %","28 Planrendite 2,4 % / Progression",5621.30
+7,Rendite,"Planrendite 2,5 % (Referenz)",01 Referenz,6139.62
+8,Rendite,"Kurseinbruch zu Beginn, im Schnitt 2,5 %",07 Früher Einbruch,-4240.20
+9,Leibrente,Rente ohne Überschüsse,10 Rente ohne Überschüsse,14406.90
+10,Leibrente,"Rente mit 2,5 % Verzinsung (Referenz)",01 Referenz,6139.62
+11,Leibrente,Anfangsrente 10 % über Garantierente,37 Gesamtrente 110 % laut Angebot,829.23
+12,Leibrente,Lebenserwartung wie Rentenversicherte,21 Bewertungsbasis DAV 2. Ordnung,426.90

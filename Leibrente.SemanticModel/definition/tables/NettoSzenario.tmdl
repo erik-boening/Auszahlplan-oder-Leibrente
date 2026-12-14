@@ -1,0 +1,193 @@
+table NettoSzenario
+	lineageTag: 81e3ddc7-424b-43e7-b8be-4945cb4d9047
+
+	measure Netto-Break-even = SELECTEDVALUE ( NettoSzenario[Break_even] )
+		lineageTag: 0918f588-7e63-4788-b3e9-a2f4df1c48b0
+
+	measure 'Plan BW zu Lebzeiten' = SELECTEDVALUE ( NettoSzenario[Plan_BW_Inhaber] )
+		formatString: #,0.00" €"
+		lineageTag: a3933e3b-008f-439a-9cc9-22b18899e62a
+
+	measure 'Rente BW zu Lebzeiten' = SELECTEDVALUE ( NettoSzenario[Rente_BW_Inhaber] )
+		formatString: #,0.00" €"
+		lineageTag: dacdb390-4a40-48cb-85e9-7b55bf65ae82
+
+	measure 'Plan BW gesamt' = SELECTEDVALUE ( NettoSzenario[Plan_BW_Gesamt] )
+		formatString: #,0.00" €"
+		lineageTag: ea09e5ad-30e5-4ffb-ae77-010fd814eb11
+
+	measure 'Rente BW gesamt' = SELECTEDVALUE ( NettoSzenario[Rente_BW_Gesamt] )
+		formatString: #,0.00" €"
+		lineageTag: 8ed9ff07-de1b-40a2-9ede-1ab591733fe4
+
+	column Szenario
+		dataType: string
+		lineageTag: f0e30b2f-7aca-4b36-89ab-f9968888946b
+		summarizeBy: none
+		sourceColumn: Szenario
+
+	column Break_even
+		dataType: string
+		lineageTag: c0f623da-ee6b-47de-a154-19487b4135e4
+		summarizeBy: none
+		sourceColumn: Break_even
+
+	column Horizont
+		dataType: int64
+		formatString: 0
+		lineageTag: bcf86396-87c2-40d3-a337-d275ff93b319
+		summarizeBy: none
+		sourceColumn: Horizont
+
+	column Startmonat
+		dataType: int64
+		formatString: 0
+		lineageTag: 50e8585a-fdba-49e3-a731-6fb09b268572
+		summarizeBy: none
+		sourceColumn: Startmonat
+
+	column Diskont
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d5e8810f-2841-4361-bf4f-d6331dc2b91d
+		summarizeBy: none
+		sourceColumn: Diskont
+
+	column Bewertungsprofil
+		dataType: string
+		lineageTag: 4cb27f92-f898-47ad-a670-2c4bc6e44581
+		summarizeBy: none
+		sourceColumn: Bewertungsprofil
+
+	column Sterbetafel
+		dataType: string
+		lineageTag: 0ab63451-0c30-47cc-86e5-e4a3a24dba7b
+		summarizeBy: none
+		sourceColumn: Sterbetafel
+
+	column Inhaberprofil
+		dataType: string
+		lineageTag: 500b85c5-00a3-42e2-a6c9-b237c49571b4
+		summarizeBy: none
+		sourceColumn: Inhaberprofil
+
+	column Empfaengerprofil
+		dataType: string
+		lineageTag: 932690c0-3bb2-464f-a55b-96fd109b087d
+		summarizeBy: none
+		sourceColumn: Empfaengerprofil
+
+	column Ansparprofil
+		dataType: string
+		lineageTag: 54270013-19d1-47f0-a49a-e4990f5d91de
+		summarizeBy: none
+		sourceColumn: Ansparprofil
+
+	column Garantie
+		dataType: int64
+		formatString: 0
+		lineageTag: ad5c9654-69e5-4d99-99df-f82599fc0bd9
+		summarizeBy: none
+		sourceColumn: Garantie
+
+	column Zuordnung
+		dataType: string
+		lineageTag: 551d0ebe-5917-4836-8128-58fbb4912584
+		summarizeBy: none
+		sourceColumn: Zuordnung
+
+	column Planrendite
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d6df4060-880f-4ae7-a8f1-265a87137308
+		summarizeBy: none
+		sourceColumn: Planrendite
+
+	column Rentenverzinsung
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8563c6eb-632d-4ef9-8f42-156f4554640f
+		summarizeBy: none
+		sourceColumn: Rentenverzinsung
+
+	column Renditepfad
+		dataType: string
+		lineageTag: 937872b4-fcee-481e-868f-005ffae46f49
+		summarizeBy: none
+		sourceColumn: Renditepfad
+
+	column Planfall
+		dataType: string
+		lineageTag: 866dd1e4-dbd9-4baa-ae14-37dac98fed84
+		summarizeBy: none
+		sourceColumn: Planfall
+
+	column Rentenfall
+		dataType: string
+		lineageTag: de4f5d5b-6bcc-4250-9a91-5c6621660178
+		summarizeBy: none
+		sourceColumn: Rentenfall
+
+	column Plan_Netto_Start
+		dataType: double
+		formatString: #,0.00" €"
+		lineageTag: 44e12008-b904-4e80-ae36-613530d6b77e
+		summarizeBy: none
+		sourceColumn: Plan_Netto_Start
+
+	column Rente_Netto_Start
+		dataType: double
+		formatString: #,0.00" €"
+		lineageTag: 8d18761b-fe8d-4720-a88d-fd58e906df4f
+		summarizeBy: none
+		sourceColumn: Rente_Netto_Start
+
+	column Plan_BW_Inhaber
+		dataType: double
+		formatString: #,0.00" €"
+		lineageTag: e95de6c7-c524-46b7-bb2e-e7bae1b58759
+		summarizeBy: none
+		sourceColumn: Plan_BW_Inhaber
+
+	column Rente_BW_Inhaber
+		dataType: double
+		formatString: #,0.00" €"
+		lineageTag: 641ed0af-9097-4556-8ccb-d1ade368d8bb
+		summarizeBy: none
+		sourceColumn: Rente_BW_Inhaber
+
+	column Plan_BW_Gesamt
+		dataType: double
+		formatString: #,0.00" €"
+		lineageTag: 771fa26a-6752-47ba-967d-e0774893deba
+		summarizeBy: none
+		sourceColumn: Plan_BW_Gesamt
+
+	column Rente_BW_Gesamt
+		dataType: double
+		formatString: #,0.00" €"
+		lineageTag: 20a23513-a8e5-4586-955f-378bdb91f90f
+		summarizeBy: none
+		sourceColumn: Rente_BW_Gesamt
+
+	column Gesamtrente
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4eb75b91-7af9-50c6-b333-213e6f682074
+		summarizeBy: none
+		sourceColumn: Gesamtrente
+
+	partition NettoSzenario = m
+		mode: import
+		source =
+				let
+				    Daten = Json.Document(Binary.Decompress(Binary.FromText(Text.Combine({
+				    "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"
+				}), BinaryEncoding.Base64), Compression.Deflate)),
+				    Tabelle = Table.FromRows(Daten, {"Szenario", "Break_even", "Horizont", "Startmonat", "Diskont", "Bewertungsprofil", "Sterbetafel", "Inhaberprofil", "Empfaengerprofil", "Ansparprofil", "Garantie", "Zuordnung", "Planrendite", "Rentenverzinsung", "Renditepfad", "Planfall", "Rentenfall", "Plan_Netto_Start", "Rente_Netto_Start", "Plan_BW_Inhaber", "Rente_BW_Inhaber", "Plan_BW_Gesamt", "Rente_BW_Gesamt", "Gesamtrente"}),
+				    Typen = Table.TransformColumnTypes(Tabelle, {{"Szenario", type text}, {"Break_even", type text}, {"Horizont", Int64.Type}, {"Startmonat", Int64.Type}, {"Diskont", type number}, {"Bewertungsprofil", type text}, {"Sterbetafel", type text}, {"Inhaberprofil", type text}, {"Empfaengerprofil", type text}, {"Ansparprofil", type text}, {"Garantie", Int64.Type}, {"Zuordnung", type text}, {"Planrendite", type number}, {"Rentenverzinsung", type number}, {"Renditepfad", type text}, {"Planfall", type text}, {"Rentenfall", type text}, {"Plan_Netto_Start", type number}, {"Rente_Netto_Start", type number}, {"Plan_BW_Inhaber", type number}, {"Rente_BW_Inhaber", type number}, {"Plan_BW_Gesamt", type number}, {"Rente_BW_Gesamt", type number}, {"Gesamtrente", type number}}, "en-US")
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

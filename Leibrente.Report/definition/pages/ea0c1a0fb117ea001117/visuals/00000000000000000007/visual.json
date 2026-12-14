@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "00000000000000000007",
+  "position": {
+    "x": 20,
+    "y": 746,
+    "z": 7000,
+    "height": 242,
+    "width": 690,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Todesalter"
+                }
+              },
+              "queryRef": "NettoTod.Todesalter",
+              "nativeQueryRef": "Todesalter",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Plan Todesfall-BW"
+                }
+              },
+              "queryRef": "NettoTod.Plan Todesfall-BW",
+              "nativeQueryRef": "Plan Todesfall-BW",
+              "displayName": "Auszahlplan"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoTod"
+                    }
+                  },
+                  "Property": "Rente Todesfall-BW"
+                }
+              },
+              "queryRef": "NettoTod.Rente Todesfall-BW",
+              "nativeQueryRef": "Rente Todesfall-BW",
+              "displayName": "Leibrente"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Netto-Barwert für Empfänger je Todesalter · zum Auszahlbeginn (€)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

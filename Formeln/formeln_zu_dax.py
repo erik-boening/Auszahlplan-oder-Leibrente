@@ -26,6 +26,7 @@ ZIFFERN = {}
 for _id, _d in umrisse(wurzel("ziffern")).items():
     _c = chr(int(_id.rsplit("-", 1)[1], 16))
     ZIFFERN[{".": "p", ",": "c"}.get(_c, "z" + _c)] = _d
+ZIFFERN["m"] = next(d for glyph, d in umrisse(wurzel("f1")).items() if glyph.endswith("-N-2212"))
 
 
 def zerlege(name):
@@ -90,8 +91,9 @@ VAR _ziffern =
                 VAR _c = MID ( _s, _k, 1 )
                 VAR _l = LEFT ( _s, _k - 1 )
                 VAR _punkte = LEN ( _l ) - LEN ( SUBSTITUTE ( SUBSTITUTE ( _l, ".", "" ), ",", "" ) )
+                VAR _minusbreite = IF ( LEFT ( _l, 1 ) = "−", 278, 0 )
                 RETURN
-                    "<use href='%23" & SWITCH ( _c, ".", "p", ",", "c", "z" & _c ) & "' x='" & _x + 500 * ( _k - 1 ) - 222 * _punkte & "' y='" & _y & "'/>",
+                    "<use href='%23" & SWITCH ( _c, ".", "p", ",", "c", "−", "m", "z" & _c ) & "' x='" & _x + 500 * ( _k - 1 ) - 222 * _punkte + _minusbreite & "' y='" & _y & "'/>",
                 "",
                 [Value], ASC
             ),
@@ -104,25 +106,30 @@ RETURN
     "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {BREITE} {HOEHE}'><defs>" & _glyphen & "</defs><g fill='{farbe}' transform='translate({dx},{dy}) scale(1,-1)'>" & _formel & _ziffern & "</g></svg>\""""
 
 
-_ZAEHLER = [0]
-
-
-def fmt(ausdruck, muster="#,0"):
-    """Zahl als deutscher Text, ohne FORMAT: Power BI wendet dessen Gebietsschema nicht immer an.
-    Verkettet werden nur ganze Zahlen, die Trennzeichen setzt der Ausdruck selbst."""
-    _ZAEHLER[0] += 1
-    i = _ZAEHLER[0]
-    n = len(muster.split(".")[1]) if "." in muster else 0
-    v, w, g = f"_v{i}", f"_w{i}", f"_g{i}"
-    block = lambda x: f'RIGHT ( "00" & {x}, 3 )'
-    if muster.startswith("#,"):
-        ganz = (f'IF ( {g} >= 1000000, INT ( {g} / 1000000 ) & "." & {block(f"MOD ( INT ( {g} / 1000 ), 1000 )")} & "." & {block(f"MOD ( {g}, 1000 )")}, '
-                f'IF ( {g} >= 1000, INT ( {g} / 1000 ) & "." & {block(f"MOD ( {g}, 1000 )")}, {g} & "" ) )')
-    else:
-        ganz = f'{g} & ""'
-    nachkomma = f' & "," & RIGHT ( "{"0" * n}" & CONVERT ( ROUND ( ( {w} - {g} ) * {10 ** n}, 0 ), INTEGER ), {n} )' if n else ""
-    return (f"(\n    VAR {v} = {ausdruck}\n    VAR {w} = ROUND ( ABS ( {v} ), {n} )\n    VAR {g} = CONVERT ( TRUNC ( {w} ), INTEGER )\n"
-            f'    RETURN IF ( ISBLANK ( {v} ), "", {ganz}{nachkomma} )\n)')
+def fmt(ausdruck, nachkommastellen=0):
+    """Setzt Komma und Tausenderpunkte explizit, da das SVG fertigen Text braucht."""
+    faktor = 10 ** nachkommastellen
+    dezimalteil = (f' & "," & FORMAT ( MOD ( _skaliert, {faktor} ), "{"0" * nachkommastellen}" )'
+                   if nachkommastellen else "")
+    return f"""(
+    VAR _wert = {ausdruck}
+    RETURN
+        IF (
+            ISBLANK ( _wert ),
+            "",
+            VAR _skaliert = ROUND ( ABS ( _wert ) * {faktor}, 0 )
+            VAR _ganz = FORMAT ( QUOTIENT ( _skaliert, {faktor} ), "0" )
+            VAR _laenge = LEN ( _ganz )
+            VAR _gruppiert =
+                CONCATENATEX (
+                    GENERATESERIES ( 1, _laenge ),
+                    MID ( _ganz, [Value], 1 )
+                        & IF ( [Value] < _laenge && MOD ( _laenge - [Value], 3 ) = 0, ".", "" ),
+                    "", [Value], ASC
+                )
+            RETURN IF ( _wert < 0 && _skaliert > 0, "−", "" ) & _gruppiert{dezimalteil}
+        )
+)"""
 
 
 def pfad(ausdruck, name):
@@ -133,8 +140,8 @@ VORAB = "VAR _z = [z Planende]\nVAR _drei = [x Startalter] + 3\n"
 RATE = "CALCULATE ( [Monatsrate], 'Alter'[Alter] = _drei )"
 SUMME = "CALCULATE ( [Summe Plan], 'Alter'[Alter] = _z )"
 FORMELN = {
-    "Formel 1": measure("f1", [fmt("100 * [Lebt noch Frauen]", "0.0")], "%2312263A"),
-    "Formel 2": measure("f2", [fmt("[K Kapital]"), fmt("[ä Unisex]", "0.00"), fmt("1 + [Rentenkosten]", "0.000"), fmt("[Garantierente]")], "white"),
+    "Formel 1": measure("f1", [fmt("100 * [Lebt noch Frauen]", 1)], "%2312263A"),
+    "Formel 2": measure("f2", [fmt("[K Kapital]"), fmt("[ä Unisex]", 2), fmt("1 + [Rentenkosten]", 3), fmt("[Garantierente]")], "white"),
     "Formel 3": measure("f3", [fmt("[Break-even-Alter]"), fmt("[Break-even nur Garantie]")], "white"),
     "Formel 4": measure("f4", [fmt("CALCULATE ( [BW Plan zu Lebzeiten], 'Geschlecht'[Geschlecht] = \"Frau\" )"), fmt("CALCULATE ( [BW Plan Nachlass], 'Geschlecht'[Geschlecht] = \"Frau\" )")], "white"),
     "Formel 5": measure("f5", [fmt("_drei"), fmt(pfad(RATE, "Einbruch zu Beginn")), fmt(pfad(RATE, "Konstant")),

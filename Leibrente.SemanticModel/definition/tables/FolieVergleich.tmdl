@@ -1,0 +1,60 @@
+/// Folie 9: Vorsprung vor und nach Steuern mit Periodentafel (erster Beitrag) und Kohortentafel. Quelle: Validierung/export_folien.py.
+table FolieVergleich
+	lineageTag: ad48c015-3926-5861-abb9-1917526ed168
+
+	measure 'Folie Periodentafel vor Steuern' = CALCULATE ( SUM ( FolieVergleich[Vorsprung] ), FolieVergleich[Nr] = 1 )
+		formatString: #,0" €"
+		lineageTag: 537404a6-4225-5f39-bbdb-b23dedbfd838
+
+	measure 'Folie Periodentafel nach Steuern' = CALCULATE ( SUM ( FolieVergleich[Vorsprung] ), FolieVergleich[Nr] = 2 )
+		formatString: #,0" €"
+		lineageTag: 621e14f1-ae05-58f7-849b-4eae97cc8574
+
+	measure 'Folie Kohortentafel vor Steuern' = CALCULATE ( SUM ( FolieVergleich[Vorsprung] ), FolieVergleich[Nr] = 3 )
+		formatString: #,0" €"
+		lineageTag: 8541c155-dd36-5153-bf8d-ec8546d113f8
+
+	measure 'Folie Kohortentafel nach Steuern' = CALCULATE ( SUM ( FolieVergleich[Vorsprung] ), FolieVergleich[Nr] = 4 )
+		formatString: #,0" €"
+		lineageTag: 7e90a6c3-8897-55c7-81d7-2c6e0822e2c1
+
+	column Nr
+		dataType: int64
+		formatString: 0
+		lineageTag: 1981665d-416f-5e12-9147-ccab2abf81c6
+		summarizeBy: none
+		sourceColumn: Nr
+
+	column Tafel
+		dataType: string
+		lineageTag: 7791ac73-60fc-55cf-842b-56c5e124b0b5
+		summarizeBy: none
+		sourceColumn: Tafel
+
+	column Steuer
+		dataType: string
+		lineageTag: 780cef42-703c-5924-b697-9fb28dc79441
+		summarizeBy: none
+		sourceColumn: Steuer
+
+	column Vorsprung
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 66d23338-9e5d-54fa-a2f3-a886ccdd59ee
+		summarizeBy: none
+		sourceColumn: Vorsprung
+
+	partition FolieVergleich = m
+		mode: import
+		source =
+				let
+				    Daten = Json.Document(Binary.Decompress(Binary.FromText(Text.Combine({
+				    "dcyxCoAgEADQX4mbD+nO0PyGlqBRHKIuCkJBrO+vLSLaH897Quglb2mWWMZFdkA4U66GIofkCEisuVbcBvT8pXGc1sdaZ6xifVON0KU15fKzOtuSsnTL5ivfqSHtlOEQLg=="
+				}), BinaryEncoding.Base64), Compression.Deflate)),
+				    Tabelle = Table.FromRows(Daten, {"Nr", "Tafel", "Steuer", "Vorsprung"}),
+				    Typen = Table.TransformColumnTypes(Tabelle, {{"Nr", Int64.Type}, {"Tafel", type text}, {"Steuer", type text}, {"Vorsprung", type number}}, "en-US")
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

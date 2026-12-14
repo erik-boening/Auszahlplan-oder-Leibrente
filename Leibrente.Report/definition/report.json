@@ -11,6 +11,21 @@
       "type": "SharedResources"
     }
   },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
   "resourcePackages": [
     {
       "name": "SharedResources",
@@ -22,6 +37,17 @@
           "type": "BaseTheme"
         }
       ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Punktebild_Frauen20261214.png",
+          "path": "Punktebild_Frauen20261214.png",
+          "type": "Image"
+        }
+      ]
     }
   ],
   "settings": {
@@ -30,7 +56,8 @@
     "defaultDrillFilterOtherVisuals": true,
     "allowChangeFilterTypes": true,
     "useEnhancedTooltips": true,
-    "useDefaultAggregateDisplayName": true
+    "useDefaultAggregateDisplayName": true,
+    "locale": "de-DE"
   },
   "linguisticSchemaSyncVersion": 2
 }

@@ -1,4 +1,4 @@
-/// Auswahlwerte: Sterblichkeit der Person.
+/// Auswahlwerte: Sterblichkeit der Person. Kohorte V1 bis V3 = Destatis-Kohortentafeln 2026 (Tabelle 12621-0003), Bevölkerung = Periodentafel 2023/2025.
 table 'P Sterblichkeit'
 	lineageTag: 49242bc9-59ca-4d90-ae76-9593918e25f5
 
@@ -17,6 +17,9 @@ table 'P Sterblichkeit'
 				    Quelle = #table(
 				        type table [#"Sterblichkeit" = text],
 				        {
+				            {"Kohorte V2"},
+				            {"Kohorte V1"},
+				            {"Kohorte V3"},
 				            {"Bevölkerung"},
 				            {"DAV 1. Ordnung"},
 				            {"DAV 2. Ordnung"}

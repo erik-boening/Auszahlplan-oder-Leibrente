@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0000000000000000000a",
+  "position": {
+    "x": 20,
+    "y": 1154,
+    "z": 10000,
+    "height": 31,
+    "width": 1396,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Die Auswahl steuert vorberechnete Szenarien. Werte mit offenem Vertrags- oder Übertragungsfall bleiben leer.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#12263A",
+                      "fontWeight": "normal"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

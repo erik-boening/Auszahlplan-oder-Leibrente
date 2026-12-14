@@ -1,0 +1,113 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "00000000000000000003",
+  "position": {
+    "x": 424,
+    "y": 156,
+    "z": 3000,
+    "height": 92,
+    "width": 992,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoSzenario"
+                    }
+                  },
+                  "Property": "Break_even"
+                }
+              },
+              "queryRef": "NettoSzenario.Break_even",
+              "nativeQueryRef": "Break_even",
+              "displayName": "Dauerhafter Netto-Break-even"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoSzenario"
+                    }
+                  },
+                  "Property": "Plan_BW_Inhaber"
+                }
+              },
+              "queryRef": "NettoSzenario.Plan_BW_Inhaber",
+              "nativeQueryRef": "Plan_BW_Inhaber",
+              "displayName": "Plan · BW Inhaber"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoSzenario"
+                    }
+                  },
+                  "Property": "Rente_BW_Inhaber"
+                }
+              },
+              "queryRef": "NettoSzenario.Rente_BW_Inhaber",
+              "nativeQueryRef": "Rente_BW_Inhaber",
+              "displayName": "Rente · BW Inhaber"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoSzenario"
+                    }
+                  },
+                  "Property": "Plan_BW_Gesamt"
+                }
+              },
+              "queryRef": "NettoSzenario.Plan_BW_Gesamt",
+              "nativeQueryRef": "Plan_BW_Gesamt",
+              "displayName": "Plan · BW gesamt"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoSzenario"
+                    }
+                  },
+                  "Property": "Rente_BW_Gesamt"
+                }
+              },
+              "queryRef": "NettoSzenario.Rente_BW_Gesamt",
+              "nativeQueryRef": "Rente_BW_Gesamt",
+              "displayName": "Rente · BW gesamt"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "00000000000000000001",
+  "position": {
+    "x": 20,
+    "y": 12,
+    "z": 1000,
+    "height": 136,
+    "width": 1398,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Auszahlplan oder Leibrente nach Steuern",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "30pt",
+                      "color": "#12263a"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Der Referenzfall betrachtet eine Person, die 2027 mit 65 Jahren bereits 100.000 € in einem Riester-Altvertrag angespart hat.",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "14pt",
+                      "color": "#12263a"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Das Modell unterstellt die Übertragung dieses Guthabens in einen zertifizierten Neuvertrag und vergleicht die anschließenden Auszahlungen.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#12263a"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Modellwerte für vollständig gefördertes Kapital · Euro nominal · Stichtag der Barwerte ist der Auszahlbeginn",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#12263a"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

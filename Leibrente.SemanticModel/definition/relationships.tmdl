@@ -1,0 +1,8 @@
+relationship 9ba70fac-3a4e-4e8d-a410-0e47d1ecdfa1
+	fromColumn: NettoJahr.Szenario
+	toColumn: NettoSzenario.Szenario
+
+relationship 68658167-5ce5-47bc-94bc-698eb37179e8
+	fromColumn: NettoTod.Szenario
+	toColumn: NettoSzenario.Szenario
+

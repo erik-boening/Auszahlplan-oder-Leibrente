@@ -3,7 +3,7 @@
   "name": "6fc54b99bec3cdb665d2",
   "position": {
     "x": 383,
-    "y": 216,
+    "y": 256,
     "z": 23000,
     "height": 166,
     "width": 314,
@@ -208,7 +208,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Leibrente, Männer'"
+                  "Value": "'Männer (Kohorte V2)'"
                 }
               }
             },
@@ -253,7 +253,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Leibrente, Männer'"
+                  "Value": "'Erwarteter Barwert der Leibrente zu Lebzeiten in % des Startkapitals für Männer (Destatis-Kohortentafel, Variante 2)'"
                 }
               }
             }

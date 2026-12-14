@@ -1,0 +1,76 @@
+/// Folie 8: Nettozahlungen im Referenzfall je Alter, aus jahresvergleich.csv. Quelle: Validierung/export_folien.py.
+table FolieReferenz
+	lineageTag: 4c9fa5c0-4e1f-5f2b-b8da-2b7cdc7f4a0f
+
+	measure 'Folie Plan kumuliert' = SUM ( FolieReferenz[Plan_Kumuliert] )
+		formatString: #,0" €"
+		lineageTag: c85e574c-1812-5bbb-a25c-bf0f1fe78007
+
+	measure 'Folie Rente kumuliert' = SUM ( FolieReferenz[Rente_Kumuliert] )
+		formatString: #,0" €"
+		lineageTag: 4ff23be2-abb1-5de5-996d-8903fe5c307d
+
+	measure 'Folie Plan netto erstes Jahr' = CALCULATE ( SUM ( FolieReferenz[Plan_Netto] ), FolieReferenz[Alter] = 65 )
+		formatString: #,0" €"
+		lineageTag: 173f4b22-f905-5e5f-983f-e527c7b9e3dd
+
+	measure 'Folie Rente netto erstes Jahr' = CALCULATE ( SUM ( FolieReferenz[Rente_Netto] ), FolieReferenz[Alter] = 65 )
+		formatString: #,0" €"
+		lineageTag: 5841a6cb-4dff-5bb1-a5b0-1b61ca10fb55
+
+	column Jahr
+		dataType: int64
+		formatString: 0
+		lineageTag: df70f7c2-7c55-512a-b9b3-ae3aea99695e
+		summarizeBy: none
+		sourceColumn: Jahr
+
+	column Alter
+		dataType: int64
+		formatString: 0
+		lineageTag: c17aa00b-1a21-50e6-9afc-fdca8e27f553
+		summarizeBy: none
+		sourceColumn: Alter
+
+	column Plan_Netto
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 09632e35-54e4-565d-a57f-9d3116839b74
+		summarizeBy: none
+		sourceColumn: Plan_Netto
+
+	column Rente_Netto
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 46751281-1bcc-52c9-8196-009966874bef
+		summarizeBy: none
+		sourceColumn: Rente_Netto
+
+	column Plan_Kumuliert
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: e31d1daa-292d-5fe9-b669-5d366764bd72
+		summarizeBy: none
+		sourceColumn: Plan_Kumuliert
+
+	column Rente_Kumuliert
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 4fd33890-2b05-5147-8e52-24ff80cf8592
+		summarizeBy: none
+		sourceColumn: Rente_Kumuliert
+
+	partition FolieReferenz = m
+		mode: import
+		source =
+				let
+				    Daten = Json.Document(Binary.Decompress(Binary.FromText(Text.Combine({
+				    "VZTZjRwxDEQTIgjeRyzG5p+GS6P2TvtLUOuJIovF/vPHxJoqybOFhaw3GV/+3/7Q4Yaqfg/Gi9WoNc42y5XjYkv1vT/dPE4qrWc/KcvmH9CFasgnhifJ1oRDSSPz80E1bLluUFeqfbHlPEM6Ic2NO77OaRdFUvKLuoAwXDHL4kTYDhHuW5I7CqDQTHakIqmIQlahyutkEmlse9mgthe7xdjjTjUjPfOMZdHLJrV/WQ3lgXTRZow6rGqF58mhqIMiEE+Qr07zYl3TYRzYTqOSR7Kmzi+LN/EihaMLjHdcFbo8ig11vdDxs8YY+nB0KcfJPKUtdeNslPWEQS9lKVGjsThyaUNS82FDqOfFjrA6ZW87G/RxlWG9MqCdvV82bNiobDIYFVfCQn6bFkYDFznMdESNPiewh8J+cFmKqP3zQjiNftk0REOxnlADlWHxxqXLBo29WCSJtWfwQDbS1o8cl02CU0ug4ZmHso9i8BF6hcpK2p2vYFH4/kIRFimsrHx8WXF86Y9gTR8f4gOWRrYStGqwmH1KPJPzZDsEm5w58e48mf5yrYsI+iiwNH25gaYo5MuhRNy8+icGbh4OPch5cVva/6ydSrOX23P7xY1nQodrVczGysMterovrjOCrS7nOPhwAal4XnWsJm7KlSYhhF1OoVy94m3WBjK5XBKm8XIl53/y5XYwZM+zRRsXO8NjL5kVvkWTnk4fwfIB+zNuLxAVY1ovByFuP8L9TMCLU6vZ3wSReT/gzmn0C2wZTMQd4BLa25GIxO/i1TmsGWjJ5RSVXS7xz9D/uJJa9tuSOinLQw6UeJMuBXEkfn7+Ag=="
+				}), BinaryEncoding.Base64), Compression.Deflate)),
+				    Tabelle = Table.FromRows(Daten, {"Jahr", "Alter", "Plan_Netto", "Rente_Netto", "Plan_Kumuliert", "Rente_Kumuliert"}),
+				    Typen = Table.TransformColumnTypes(Tabelle, {{"Jahr", Int64.Type}, {"Alter", Int64.Type}, {"Plan_Netto", type number}, {"Rente_Netto", type number}, {"Plan_Kumuliert", type number}, {"Rente_Kumuliert", type number}}, "en-US")
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

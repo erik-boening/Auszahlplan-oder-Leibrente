@@ -1,0 +1,67 @@
+/// Folie 10: Vorsprung des Auszahlplans nach Steuern bei Rendite- und Rentenvarianten. Quelle: Validierung/export_folien.py.
+table FolieHebel
+	lineageTag: 7fc2d555-2b58-5f05-97e8-917a9679275a
+
+	measure 'Folie Rendite Plan vorn' = VAR _v = CALCULATE ( SUM ( FolieHebel[Vorsprung] ), FolieHebel[Gruppe] = "Rendite" ) RETURN IF ( _v > 0, _v )
+		formatString: #,0" €"
+		lineageTag: 769875b4-1a0c-577e-aed7-8889cec5d552
+
+	measure 'Folie Rendite Rente vorn' = VAR _v = CALCULATE ( SUM ( FolieHebel[Vorsprung] ), FolieHebel[Gruppe] = "Rendite" ) RETURN IF ( _v < 0, _v )
+		formatString: #,0" €"
+		lineageTag: 2dbf66cf-63b7-5eca-9702-4f2ccd926d62
+
+	measure 'Folie Leibrente Plan vorn' = VAR _v = CALCULATE ( SUM ( FolieHebel[Vorsprung] ), FolieHebel[Gruppe] = "Leibrente" ) RETURN IF ( _v > 0, _v )
+		formatString: #,0" €"
+		lineageTag: 77c001bc-9ff0-58d8-93b2-a73730cb1f12
+
+	measure 'Folie Leibrente Rente vorn' = VAR _v = CALCULATE ( SUM ( FolieHebel[Vorsprung] ), FolieHebel[Gruppe] = "Leibrente" ) RETURN IF ( _v < 0, _v )
+		formatString: #,0" €"
+		lineageTag: b8f33cd0-0940-50ff-a1d4-1cd64b74db3f
+
+	column Nr
+		dataType: int64
+		formatString: 0
+		lineageTag: a9ec62f4-39d5-5373-af4b-ecb1a819723a
+		summarizeBy: none
+		sourceColumn: Nr
+
+	column Gruppe
+		dataType: string
+		lineageTag: 96f0278b-0a4f-50d3-8bbe-3732e2f8b219
+		summarizeBy: none
+		sourceColumn: Gruppe
+
+	column Variante
+		dataType: string
+		lineageTag: f0a7aa7a-d0c2-5eb3-8938-b39415b6b976
+		summarizeBy: none
+		sourceColumn: Variante
+		sortByColumn: Nr
+
+	column Szenario
+		dataType: string
+		lineageTag: f91479d2-9ebe-5b55-82b4-d5ae6aaad902
+		summarizeBy: none
+		sourceColumn: Szenario
+
+	column Vorsprung
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 8d361931-04bc-5e46-9e23-2f6cf88813c3
+		summarizeBy: none
+		sourceColumn: Vorsprung
+
+	partition FolieHebel = m
+		mode: import
+		source =
+				let
+				    Daten = Json.Document(Binary.Decompress(Binary.FromText(Text.Combine({
+				    "jZJNbtswEIWvMhBQoAFoVqSov6WL/CwaoEEKZGNkIdkTiUU8BkipBnyCrrvuUbzzTXqSDiUbSOKo6JJv3nx8M+RioUR0j7SyHUYiunuuyI0n+PPzl4YPLMYlvNTXlnoPQ2mmtNapLJNHsdD/4KiBo5N3OENpVhRGyzRgkilMPDIMnImzVCklY242U83HACmciTMVq1Jm3Jy+bYaeVsASW7+fEEkBb0qDnmuTy6xgSjYVQQszhijgTIZPcOc2jUPv7YYikWZaybCNfJqWctvHe3xClnYX4ZkUnI6RyFTCU2lGFC8RX3rn0VLt+mULux4+Y2OJBNg1fFu2ZLtuJAdcDtfusG/RwdWxg7dltIllwJYiukVbu7CDaLiCU21aQjj8rtH5ZXvYex9KKobpqjImzmTJQBW/R1zbYyJ4QLez5Htq/mtspV7j5vRUUePd+Gb8b+Cw5yRwU7mKOosnX5LDDfpq3R2dg/W56juYU4P1potEoUupw+so/fqOW6yRPLpt5bqQc2txHJ1+8Mx2ybscfFrx4rc4mHxdeevhcv4AWsJXtyIWI2F02MrjXw=="
+				}), BinaryEncoding.Base64), Compression.Deflate)),
+				    Tabelle = Table.FromRows(Daten, {"Nr", "Gruppe", "Variante", "Szenario", "Vorsprung"}),
+				    Typen = Table.TransformColumnTypes(Tabelle, {{"Nr", Int64.Type}, {"Gruppe", type text}, {"Variante", type text}, {"Szenario", type text}, {"Vorsprung", type number}}, "en-US")
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,81 @@
+/// Erwartete Barwerte vor Steuern je Sterbetafel und Gleichstandspunkte (Frau, Grundfall). Quelle: Validierung/export_lebenserwartung.py.
+table LebenserwartungTafel
+	lineageTag: 6b3c137c-8ecb-5987-a7b0-6e0ab07dc7fe
+
+	column Nr
+		dataType: int64
+		formatString: 0
+		lineageTag: a1c33e76-dce8-5f9b-9530-e3663f4ae237
+		summarizeBy: none
+		sourceColumn: Nr
+
+	column Tafel
+		dataType: string
+		lineageTag: 49116a3d-cc0b-55f8-89b2-4e44d7290336
+		summarizeBy: none
+		sourceColumn: Tafel
+		sortByColumn: Nr
+
+	column Lebenserwartung
+		dataType: double
+		formatString: 0.00
+		lineageTag: 503cb784-2d41-5068-89ff-c14fa54b30cf
+		summarizeBy: none
+		sourceColumn: Lebenserwartung
+
+	column Rente_BW
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 3c622acb-60de-5cf7-afa0-ee6c941a1870
+		summarizeBy: none
+		sourceColumn: Rente_BW
+
+	column Rente_BW_Angebot
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 78207d93-8428-5ddc-9e4e-0f48ea808db5
+		summarizeBy: none
+		sourceColumn: Rente_BW_Angebot
+
+	column Plan_BW_Lebzeiten
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 101cc448-a767-5634-8045-9cd0cd52e95e
+		summarizeBy: none
+		sourceColumn: Plan_BW_Lebzeiten
+
+	column Plan_BW_Gesamt
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 7d7d9f3a-d73a-5beb-9322-2256966aea61
+		summarizeBy: none
+		sourceColumn: Plan_BW_Gesamt
+
+	column Differenz
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: de60ce0b-bc3c-5680-a123-d0f9a53703fc
+		summarizeBy: none
+		sourceColumn: Differenz
+
+	column Differenz_Angebot
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 356c1d07-663b-566e-bfbd-0e732d610ada
+		summarizeBy: none
+		sourceColumn: Differenz_Angebot
+
+	partition LebenserwartungTafel = m
+		mode: import
+		source =
+				let
+				    Daten = Json.Document(Binary.Decompress(Binary.FromText(Text.Combine({
+				    "bZNPa9wwEMW/ilgobEGrav5IozkWCjn00NKWXEIOTtbJGja74HX7+fu0OcQp9cEwljQ/vffGd3cUN9/HeTrvx9MyPI3HwJnlE14lbB+mS/hD/HETmRLlTO7R2DKlrE2lRXM3rBThxrGVjG0iQlYjduNJOe6IhXPipoYDu5JLTmTevNzHO46br+fDeV7GcEthe5rG/Tw9v/LQ0bRJTaraO7Zrn9xacQWriKbi1VpZs3L1hvtwzR53woQ9uZEzWLJicdj+XIbTfpj3HcZJKVqtWpI551wi1FFOYsS9qMqGRpXZVjC3RslImTnumMgSCSzoLF2xJGwP58dD50hCN2sVBnK+GojWFZ6xXw00gdzuENOKg88lsdfSpBcF9hUTB6bEzZfPt0gsa/gROIVv8/70+/QctrfjfJkeDyNu0MGWxCFIo1M1T95KFe4IpIJKyUt0KcWTZuk5rSxtOKDUYC2yby2VlrUY6PUdnVb0X8M8PYErlNRYtKOE0B1GOm5BJAodNRshSy+WPYkis5VsUwwKVDeSSIZwEldCG4Atbm6OI+RdeobhZVrCzTAPp2UaZ0zxGIbjJSDfeYH0mnBrxeC25hgZZ4P9EdlxS8pZKr1feVPeX30paV8Ct/2HO16Gl+WVituFD9eUWeEyJsozVPbfAkXDZKKV4F/5p3gj9gPwtx+44u/v/wI="
+				}), BinaryEncoding.Base64), Compression.Deflate)),
+				    Tabelle = Table.FromRows(Daten, {"Nr", "Tafel", "Lebenserwartung", "Rente_BW", "Rente_BW_Angebot", "Plan_BW_Lebzeiten", "Plan_BW_Gesamt", "Differenz", "Differenz_Angebot"}),
+				    Typen = Table.TransformColumnTypes(Tabelle, {{"Nr", Int64.Type}, {"Tafel", type text}, {"Lebenserwartung", type number}, {"Rente_BW", type number}, {"Rente_BW_Angebot", type number}, {"Plan_BW_Lebzeiten", type number}, {"Plan_BW_Gesamt", type number}, {"Differenz", type number}, {"Differenz_Angebot", type number}}, "en-US")
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

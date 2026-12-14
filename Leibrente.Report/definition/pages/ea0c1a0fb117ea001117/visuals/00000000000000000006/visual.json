@@ -1,0 +1,195 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "00000000000000000006",
+  "position": {
+    "x": 20,
+    "y": 566,
+    "z": 6000,
+    "height": 166,
+    "width": 1396,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoJahr"
+                    }
+                  },
+                  "Property": "Jahr"
+                }
+              },
+              "queryRef": "NettoJahr.Jahr",
+              "nativeQueryRef": "Jahr",
+              "displayName": "Jahr"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoJahr"
+                    }
+                  },
+                  "Property": "Plan_Brutto"
+                }
+              },
+              "queryRef": "NettoJahr.Plan_Brutto",
+              "nativeQueryRef": "Plan_Brutto",
+              "displayName": "Plan brutto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoJahr"
+                    }
+                  },
+                  "Property": "Plan_Mehrsteuer"
+                }
+              },
+              "queryRef": "NettoJahr.Plan_Mehrsteuer",
+              "nativeQueryRef": "Plan_Mehrsteuer",
+              "displayName": "Plan ESt"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoJahr"
+                    }
+                  },
+                  "Property": "Plan_Schlussauszahlung"
+                }
+              },
+              "queryRef": "NettoJahr.Plan_Schlussauszahlung",
+              "nativeQueryRef": "Plan_Schlussauszahlung",
+              "displayName": "Davon Schluss (brutto)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoJahr"
+                    }
+                  },
+                  "Property": "Plan_Netto"
+                }
+              },
+              "queryRef": "NettoJahr.Plan_Netto",
+              "nativeQueryRef": "Plan_Netto",
+              "displayName": "Plan netto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoJahr"
+                    }
+                  },
+                  "Property": "Rente_Brutto"
+                }
+              },
+              "queryRef": "NettoJahr.Rente_Brutto",
+              "nativeQueryRef": "Rente_Brutto",
+              "displayName": "Rente brutto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoJahr"
+                    }
+                  },
+                  "Property": "Rente_Mehrsteuer"
+                }
+              },
+              "queryRef": "NettoJahr.Rente_Mehrsteuer",
+              "nativeQueryRef": "Rente_Mehrsteuer",
+              "displayName": "Rente ESt"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoJahr"
+                    }
+                  },
+                  "Property": "Rente_Netto"
+                }
+              },
+              "queryRef": "NettoJahr.Rente_Netto",
+              "nativeQueryRef": "Rente_Netto",
+              "displayName": "Rente netto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "NettoJahr"
+                    }
+                  },
+                  "Property": "Differenz"
+                }
+              },
+              "queryRef": "NettoJahr.Differenz",
+              "nativeQueryRef": "Differenz",
+              "displayName": "Kum. Rente minus Plan"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Jahresrechnung und kumulierte Differenz (€)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

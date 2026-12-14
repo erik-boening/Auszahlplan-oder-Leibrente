@@ -12,32 +12,15 @@
   "visual": {
     "visualType": "image",
     "objects": {
-      "image": [
+      "general": [
         {
           "properties": {
-            "sourceType": {
+            "imageUrl": {
               "expr": {
-                "Literal": {
-                  "Value": "'imageUrl'"
-                }
-              }
-            },
-            "sourceUrl": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Kennzahlen"
-                    }
-                  },
-                  "Property": "Punktebild"
-                }
-              }
-            },
-            "fit": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Fit'"
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "Punktebild_Frauen20261214.png"
                 }
               }
             }
@@ -124,7 +107,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Jeder Punkt: eine 65-jährige Frau. Orange: erreicht 85 (Destatis 2023/2025)'"
+                  "Value": "'Jeder Punkt: eine 65-jährige Frau. Orange: erreicht 85 (Destatis-Kohortentafel, Variante 2)'"
                 }
               }
             },
@@ -169,7 +152,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Jeder Punkt: eine 65-jährige Frau. Orange: erreicht 85 (Destatis 2023/2025)'"
+                  "Value": "'Jeder Punkt: eine 65-jährige Frau. Orange: erreicht 85 (Destatis-Kohortentafel, Variante 2)'"
                 }
               }
             }

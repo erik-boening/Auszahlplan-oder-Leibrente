@@ -11,7 +11,7 @@
         {
           "location": {
             "x": 0,
-            "y": 0
+            "y": 25
           },
           "nodeIndex": "_Kennzahlen",
           "nodeLineageTag": "b1efa211-c47b-4402-be7f-d83ec09a406d",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 284,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "Alter",
           "nodeLineageTag": "dddc29c6-0c0f-45b8-a415-af0723fd59f0",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 568,
-            "y": 62
+            "y": 87
           },
           "nodeIndex": "Barwertvergleich",
           "nodeLineageTag": "d6de20e9-e1f1-469a-a88b-04cb1d1fee4a",
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 852,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "Geschlecht",
           "nodeLineageTag": "8a653079-2192-48db-bc09-f930683e9ecc",
@@ -63,7 +63,7 @@
         {
           "location": {
             "x": 1136,
-            "y": 0
+            "y": 25
           },
           "nodeIndex": "Kontrollwerte",
           "nodeLineageTag": "92da1737-c660-4b91-820b-d897bce471f4",
@@ -76,7 +76,7 @@
         {
           "location": {
             "x": 1420,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "P Diskontzins",
           "nodeLineageTag": "65b49b88-26bd-4c8d-a16d-85d9d2e479ce",
@@ -89,7 +89,7 @@
         {
           "location": {
             "x": 1704,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "P Entnahmequote",
           "nodeLineageTag": "916310ad-683c-4f83-b30d-c55fd73c92f5",
@@ -102,7 +102,7 @@
         {
           "location": {
             "x": 1988,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "P Garantiezeit",
           "nodeLineageTag": "6aace437-9f02-4db8-92d9-bca2d411994a",
@@ -115,7 +115,7 @@
         {
           "location": {
             "x": 2272,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "P Inflation",
           "nodeLineageTag": "6673dfa9-2a22-4cf3-ad46-6a195f8018d1",
@@ -128,7 +128,7 @@
         {
           "location": {
             "x": 2556,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "P Kapital",
           "nodeLineageTag": "bf2c100c-ba5b-4c3d-ad34-f7fbd6ee6d88",
@@ -141,7 +141,7 @@
         {
           "location": {
             "x": 2840,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "P Planende",
           "nodeLineageTag": "4a69a62c-dea9-407e-9a6c-709a18dc4050",
@@ -154,7 +154,7 @@
         {
           "location": {
             "x": 3124,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "P Rendite Plan",
           "nodeLineageTag": "04f361bf-7b94-4940-8472-8f775ff7aa05",
@@ -167,7 +167,7 @@
         {
           "location": {
             "x": 3408,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "P Renditepfad",
           "nodeLineageTag": "ffea2f2a-24b3-4c1a-b9ac-48f1acddd1b3",
@@ -180,7 +180,7 @@
         {
           "location": {
             "x": 3692,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "P Startalter",
           "nodeLineageTag": "cbe3e15e-9a1e-4e8a-8c42-d97fa630f6eb",
@@ -193,7 +193,7 @@
         {
           "location": {
             "x": 3976,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "P Sterblichkeit",
           "nodeLineageTag": "49242bc9-59ca-4d90-ae76-9593918e25f5",
@@ -206,7 +206,7 @@
         {
           "location": {
             "x": 4260,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "P Trend",
           "nodeLineageTag": "0e4ba95e-c773-4a20-ae5e-7bd37c8d0385",
@@ -219,7 +219,7 @@
         {
           "location": {
             "x": 4544,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "P Verzinsung Rente",
           "nodeLineageTag": "3d6a22df-e435-472f-965f-25eb19980ab6",
@@ -232,7 +232,7 @@
         {
           "location": {
             "x": 4828,
-            "y": 98
+            "y": 123
           },
           "nodeIndex": "Person",
           "nodeLineageTag": "b1588f93-a147-4844-9fa1-c8c4875426b6",
@@ -245,12 +245,139 @@
         {
           "location": {
             "x": 5112,
-            "y": 26
+            "y": 51
           },
           "nodeIndex": "Sterbetafel",
           "nodeLineageTag": "1ca7a4ba-b709-4054-a9c9-47f225841c4a",
           "size": {
             "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6014.3830500146933,
+            "y": -41.422348979922305
+          },
+          "nodeIndex": "NettoJahr",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5730.2015611931847,
+            "y": -8.5776510200776386
+          },
+          "nodeIndex": "NettoSzenario",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5446,
+            "y": -11.4372382003248
+          },
+          "nodeIndex": "NettoTod",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6298.3830500146933,
+            "y": 35.211174489961138
+          },
+          "nodeIndex": "FolieHebel",
+          "nodeLineageTag": "7fc2d555-2b58-5f05-97e8-917a9679275a",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6582.3830500146933,
+            "y": 33.211174489961138
+          },
+          "nodeIndex": "FolieReferenz",
+          "nodeLineageTag": "4c9fa5c0-4e1f-5f2b-b8da-2b7cdc7f4a0f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6866.3830500146933,
+            "y": 33.211174489961138
+          },
+          "nodeIndex": "FolieVarianten",
+          "nodeLineageTag": "2186ba21-db91-57f7-b5e0-a56e8f5bf6a6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7150.3830500146933,
+            "y": 47.211174489961138
+          },
+          "nodeIndex": "FolieVergleich",
+          "nodeLineageTag": "ad48c015-3926-5861-abb9-1917526ed168",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7434.3830500146933,
+            "y": 33.211174489961138
+          },
+          "nodeIndex": "Lebenserwartung",
+          "nodeLineageTag": "8af21177-1db7-5b7f-9083-16ecbe0353a8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7718.3830500146933,
+            "y": 35.211174489961138
+          },
+          "nodeIndex": "LebenserwartungTafel",
+          "nodeLineageTag": "6b3c137c-8ecb-5987-a7b0-6e0ab07dc7fe",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 8002.3830500146933,
+            "y": 131.21117448996114
+          },
+          "nodeIndex": "P Gesamtrente",
+          "nodeLineageTag": "344d38f7-574f-424f-9b11-e317de49dbc1",
+          "size": {
+            "height": 104,
             "width": 234
           },
           "zIndex": 0

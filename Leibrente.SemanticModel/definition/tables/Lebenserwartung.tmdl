@@ -1,0 +1,76 @@
+/// Erwartete Barwerte vor Steuern je fernerer Lebenserwartung mit 65 (Frau, Grundfall). Quelle: Validierung/export_lebenserwartung.py.
+table Lebenserwartung
+	lineageTag: 8af21177-1db7-5b7f-9083-16ecbe0353a8
+
+	measure 'LE Leibrente' = SUM ( Lebenserwartung[Rente_BW] )
+		formatString: #,0" €"
+		lineageTag: 7dcd475b-2f73-5b4d-b4f9-7b4c02e94e91
+
+	measure 'LE Leibrente Angebot' = SUM ( Lebenserwartung[Rente_BW_Angebot] )
+		formatString: #,0" €"
+		lineageTag: 910eb2da-432d-52e8-a347-e82a31e9450a
+
+	measure 'LE Plan zu Lebzeiten' = SUM ( Lebenserwartung[Plan_BW_Lebzeiten] )
+		formatString: #,0" €"
+		lineageTag: ab1696c2-3fec-568b-9bf8-67bd42debd04
+
+	measure 'LE Plan gesamt' = SUM ( Lebenserwartung[Plan_BW_Gesamt] )
+		formatString: #,0" €"
+		lineageTag: cd32e23b-31a3-5371-ac4f-df09d35426c1
+
+	column Trend
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 7cd952b8-e179-5b10-a8e2-18cfd32a36a2
+		summarizeBy: none
+		sourceColumn: Trend
+
+	column Lebenserwartung
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5ea5c106-a23a-5927-8320-505b602ce08d
+		summarizeBy: none
+		sourceColumn: Lebenserwartung
+
+	column Rente_BW
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 34d211f0-c5ae-5176-a823-82b427eb4ea7
+		summarizeBy: none
+		sourceColumn: Rente_BW
+
+	column Rente_BW_Angebot
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 6acc3ccc-b3a2-59ae-94cd-0038f576e0b6
+		summarizeBy: none
+		sourceColumn: Rente_BW_Angebot
+
+	column Plan_BW_Lebzeiten
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: 3b8534d0-a867-53b3-beb8-542dce861a95
+		summarizeBy: none
+		sourceColumn: Plan_BW_Lebzeiten
+
+	column Plan_BW_Gesamt
+		dataType: double
+		formatString: #,0" €"
+		lineageTag: d59e55d8-0265-5d16-a058-00da54c768f9
+		summarizeBy: none
+		sourceColumn: Plan_BW_Gesamt
+
+	partition Lebenserwartung = m
+		mode: import
+		source =
+				let
+				    Daten = Json.Document(Binary.Decompress(Binary.FromText(Text.Combine({
+				    "ZZPZjRxBDEMTEgTdRyyLzT8NU+0fozxf09NVbyiS+vkRFjJlFdFdamtRlpjwod5tvEm3MZoUHHN37SKcxofll+6+WB4iohwH2zucK3oct1R1WNRKEwhfY0BtXsIHGOk1AGKsuNVElcZclh0sPQ2dxQ6p0y+hgTDWqZCmzs1gyZ1tGs9YjsrBrSkoYtDE80HoAXK81qlbXWDK6DjN2cGqi0kBiBzWaLN4AeeD8zlZhPFzebvlCKWbeIhejFS9xdMOj17CB4hwzAn7C7oT55DFdGlwun4aYE5z4X/SX0J/iD33zn5YyzADztOsSiHOFAw4HSkcvpP6IIwsOGT37LLwPPsXgJXqYUSEFgDQBbRIxJumnQ/BG6pIGnejOGtsktY8lHFANWgQOPogWpD6IEA4+qAKiD1BiLVEmqCioRqKMoDgIECIzxuGnREYV0sW1WvD/0anOxC5kF5mN+AUvpt26Gul332wL+hZ8UKyq4r7DTe4Lgq4OgsjHbX4r9V+UzRHdiDphe2GHxHAX60YEG60XDLQAsuxOW8j0FK80r29hHuLB4f1X3nN7Lys/BCxKLnYyLue3h9jC0fAwB4L4kAjTkZgPFih6zdkl3NiufyVEWTLjUVAdbC/eNHYyzjLasEbOfV0G4KH6c1/VPz+AQ=="
+				}), BinaryEncoding.Base64), Compression.Deflate)),
+				    Tabelle = Table.FromRows(Daten, {"Trend", "Lebenserwartung", "Rente_BW", "Rente_BW_Angebot", "Plan_BW_Lebzeiten", "Plan_BW_Gesamt"}),
+				    Typen = Table.TransformColumnTypes(Tabelle, {{"Trend", type number}, {"Lebenserwartung", type number}, {"Rente_BW", type number}, {"Rente_BW_Angebot", type number}, {"Plan_BW_Lebzeiten", type number}, {"Plan_BW_Gesamt", type number}}, "en-US")
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

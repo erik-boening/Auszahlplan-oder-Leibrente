@@ -25,7 +25,9 @@ ENDALTER = 121             # q(121) = 1, letzte mögliche Zahlung im Alter 121
 T1, T2 = 10, 15            # Übergang vom Start- zum Zieltrend, DAV 2004 R 2. Ordnung
 
 GRUNDFALL = dict(x=65, z=85, K=100000, s=0.0, iP=0.025, pfad="Konstant", iR=0.025,
-                 h=1.0, g=0, infl=0.02, disk=0.025, basis="Bevölkerung")
+                 h=1.0, g=0, infl=0.02, disk=0.025, basis="Kohorte V2", u=1.0)
+# u = Gesamtrente laut Angebot in Prozent der Garantierente (anfängliche Überschussrente,
+# einschließlich Risikoüberschuss). Die jährliche Dynamik aus iR kommt hinzu. 1,0 = Modell bis v12.
 
 
 def lade_destatis():
@@ -69,6 +71,14 @@ for _g in ("Frau", "Mann"):
         Q[_g, 100 + _j] = 1 / (1 + math.exp(-(_lg + B[_g] * _j)))
     Q[_g, ENDALTER] = 1.0
 
+# Kohortentafeln V1 bis V3 (Destatis 12621-0003) je Geburtsjahrgang 1957 bis 1962, siehe kohorte.py.
+# Der Jahrgang folgt aus Kalenderjahr und Alter: Beginn 2027 mit 65 = Jahrgang 1962, mit 70 = Jahrgang 1957.
+QK = {}
+if os.path.exists(os.path.join(DATEN, "Kohortentafel.csv")):     # fehlt nur vor dem ersten Lauf von kohorte.py
+    with open(os.path.join(DATEN, "Kohortentafel.csv"), encoding="utf-8-sig", newline="") as _f:
+        for _r in csv.DictReader(_f):
+            QK[_r["Variante"], _r["Geschlecht"], int(_r["Jahrgang"]), int(_r["Alter"])] = float(_r["q"])
+
 DAV = {}
 with open(os.path.join(DATEN, "dav_2004_r.csv"), encoding="utf-8") as _f:
     for _r in csv.DictReader(_f, delimiter=";"):
@@ -80,6 +90,8 @@ def sterbewkt(basis, g, alter, jahr, s):
         return 1.0
     if basis == "Bevölkerung":
         return Q[g, alter] * (1 - s) ** (jahr - TAFELJAHR)
+    if basis.startswith("Kohorte"):          # Tafel des Geburtsjahrgangs, der Trendregler s bleibt unbeachtet
+        return QK[basis, g, jahr - alter, alter]
     q1, f1, q2, start, ziel = DAV[g, alter]
     if basis == "DAV 1. Ordnung":
         return q1 * math.exp(-f1 * (jahr - 1999))
@@ -126,6 +138,17 @@ def auszahlplan(K, n, r, h):
     return raten, depot, regulaer
 
 
+def zahlungsstroeme(a, rente_start):
+    """Monatsströme und Depot aus dem gemeinsamen Bruttomodell."""
+    n = a["z"] - a["x"]
+    monate = 12 * (ENDALTER + 1 - a["x"])
+    dyn = max(0.0, (1 + a["iR"]) / (1 + RECHNUNGSZINS) - 1)
+    u = a.get("u", 1.0)                     # Gesamtrente laut Angebot, nur auf den Überschussstrom
+    rente = [rente_start * u * (1 + dyn) ** (m // 12) for m in range(monate)]
+    raten, depot, regulaer = auszahlplan(a["K"], n, renditen(a["iP"], n, a["pfad"]), a["h"])
+    return rente, raten, depot, regulaer
+
+
 def rechne(**abweichung):
     a = {**GRUNDFALL, **abweichung}
     x, z, n = a["x"], a["z"], a["z"] - a["x"]
@@ -138,10 +161,8 @@ def rechne(**abweichung):
     o["ä Mann"], o["ä Frau"] = (rentenbarwert(ueberleben("DAV 1. Ordnung", g, x, 0), a["g"]) for g in ("Mann", "Frau"))
     o["ä Unisex"] = MAENNERANTEIL * o["ä Mann"] + (1 - MAENNERANTEIL) * o["ä Frau"]
     R = a["K"] / (12 * o["ä Unisex"] * (1 + RENTENKOSTEN))
-    dyn = max(0.0, (1 + a["iR"]) / (1 + RECHNUNGSZINS) - 1)
-    rente = [R * (1 + dyn) ** (m // 12) for m in range(monate)]
+    rente, raten, depot, regulaer = zahlungsstroeme(a, R)
     garant = [R] * monate
-    raten, depot, regulaer = auszahlplan(a["K"], n, renditen(a["iP"], n, a["pfad"]), a["h"])
     plan = raten + [0.0] * (monate - len(raten))
     o.update({"Garantierente": R, "Rente Planende": rente[12 * n], "Erste Rate": raten[0], "Letzte Rate": regulaer[-1],
               "Niedrigste Rate": min(regulaer), "Restkapital": depot[-1], "Summe Plan": sum(raten) + depot[-1],
@@ -179,7 +200,9 @@ def rechne(**abweichung):
 
 if __name__ == "__main__":
     print("Steigung der Fortschreibung:", B)
-    for titel, abw in (("Grundfall", {}), ("Trend 0,8 %", dict(s=0.008)), ("DAV 2. Ordnung", dict(basis="DAV 2. Ordnung")),
+    for titel, abw in (("Grundfall (Kohorte V2)", {}), ("Periodentafel wie bis v12", dict(basis="Bevölkerung")),
+                       ("Trend 0,8 %", dict(basis="Bevölkerung", s=0.008)), ("DAV 2. Ordnung", dict(basis="DAV 2. Ordnung")),
+                       ("Gesamtrente 110 %", dict(u=1.1)),
                        ("Einbruch zu Beginn", dict(pfad="Einbruch zu Beginn")), ("Einbruch spät", dict(pfad="Einbruch spät")), ("Rendite -2 %", dict(iP=-0.02)),
                        ("Marktvergleich 66/10", dict(x=66, g=10))):
         print("\n" + titel)

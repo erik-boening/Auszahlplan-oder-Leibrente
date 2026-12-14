@@ -1,0 +1,133 @@
+﻿Nr,Fall,Kennzahl,Soll,Ist,Abweichung
+1,Grundfall,"Überleben bis Planende, Frau",0.6026951,0.6026951029208686,2.9208685470294427e-09
+2,Grundfall,Rentenbarwertfaktor unisex,25.29275384,25.292753843178023,3.1780231779521273e-09
+3,Grundfall,Garantierente,324.60603835,324.6060383491291,-8.708980203664396e-10
+4,Grundfall,Letzte Rate,724.38774599,724.3877459938259,3.825903149845544e-09
+5,Grundfall,Restkapital,425.345178,425.34517799923424,-7.657376954739448e-10
+6,Grundfall,Summe Auszahlplan,129795.22022293,129795.2202229349,4.903995431959629e-09
+7,Grundfall,Break-even-Alter (0 = keiner),93.0,93,0.0
+8,Grundfall,Break-even nur Garantie (0 = keiner),99.0,99,0.0
+9,Grundfall,"Barwert Plan zu Lebzeiten, Frau",85021.33317649,85021.33317649268,2.6775524020195007e-09
+10,Grundfall,"Barwert Plan Nachlass, Frau",14978.66682351,14978.666823506155,-3.845343599095941e-09
+11,Grundfall,"Barwert Rente zu Lebzeiten, Frau",72701.04843809,72701.04843809342,3.41970007866621e-09
+12,Sterblichkeitstrend,"Überleben bis Planende, Frau",0.64075554,0.6407555379283921,-2.0716078852345277e-09
+13,Sterblichkeitstrend,Rentenbarwertfaktor unisex,25.29275384,25.292753843178023,3.1780231779521273e-09
+14,Sterblichkeitstrend,Garantierente,324.60603835,324.6060383491291,-8.708980203664396e-10
+15,Sterblichkeitstrend,Letzte Rate,724.38774599,724.3877459938259,3.825903149845544e-09
+16,Sterblichkeitstrend,Restkapital,425.345178,425.34517799923424,-7.657376954739448e-10
+17,Sterblichkeitstrend,Summe Auszahlplan,129795.22022293,129795.2202229349,4.903995431959629e-09
+18,Sterblichkeitstrend,Break-even-Alter (0 = keiner),93.0,93,0.0
+19,Sterblichkeitstrend,Break-even nur Garantie (0 = keiner),99.0,99,0.0
+20,Sterblichkeitstrend,"Barwert Plan zu Lebzeiten, Frau",86181.33891195,86181.33891194696,-3.041350282728672e-09
+21,Sterblichkeitstrend,"Barwert Plan Nachlass, Frau",13818.66108805,13818.661088051853,1.8535502022132277e-09
+22,Sterblichkeitstrend,"Barwert Rente zu Lebzeiten, Frau",76185.22046137,76185.22046136652,-3.4779077395796776e-09
+23,Versicherte (DAV),"Überleben bis Planende, Frau",0.81413392,0.8141339241423121,4.142312159949313e-09
+24,Versicherte (DAV),Rentenbarwertfaktor unisex,25.29275384,25.292753843178023,3.1780231779521273e-09
+25,Versicherte (DAV),Garantierente,324.60603835,324.6060383491291,-8.708980203664396e-10
+26,Versicherte (DAV),Letzte Rate,724.38774599,724.3877459938259,3.825903149845544e-09
+27,Versicherte (DAV),Restkapital,425.345178,425.34517799923424,-7.657376954739448e-10
+28,Versicherte (DAV),Summe Auszahlplan,129795.22022293,129795.2202229349,4.903995431959629e-09
+29,Versicherte (DAV),Break-even-Alter (0 = keiner),93.0,93,0.0
+30,Versicherte (DAV),Break-even nur Garantie (0 = keiner),99.0,99,0.0
+31,Versicherte (DAV),"Barwert Plan zu Lebzeiten, Frau",93559.40373841,93559.403738411,1.0040821507573128e-09
+32,Versicherte (DAV),"Barwert Plan Nachlass, Frau",6440.59626159,6440.596261587775,-2.2246240405365825e-09
+33,Versicherte (DAV),"Barwert Rente zu Lebzeiten, Frau",91679.98563204,91679.98563204378,3.7834979593753815e-09
+34,Einbruch zu Beginn,"Überleben bis Planende, Frau",0.6026951,0.6026951029208686,2.9208685470294427e-09
+35,Einbruch zu Beginn,Rentenbarwertfaktor unisex,25.29275384,25.292753843178023,3.1780231779521273e-09
+36,Einbruch zu Beginn,Garantierente,324.60603835,324.6060383491291,-8.708980203664396e-10
+37,Einbruch zu Beginn,Letzte Rate,706.71996102,706.7199610186386,-1.361399881716352e-09
+38,Einbruch zu Beginn,Restkapital,773.02472679,773.0247267941302,4.130129127588589e-09
+39,Einbruch zu Beginn,Summe Auszahlplan,108303.6412876,108303.64128759842,-1.57160684466362e-09
+40,Einbruch zu Beginn,Break-even-Alter (0 = keiner),89.0,89,0.0
+41,Einbruch zu Beginn,Break-even nur Garantie (0 = keiner),93.0,93,0.0
+42,Einbruch zu Beginn,"Barwert Plan zu Lebzeiten, Frau",69964.44872694,69964.44872693841,-1.5861587598919868e-09
+43,Einbruch zu Beginn,"Barwert Plan Nachlass, Frau",11692.77751282,11692.777512824727,4.727553459815681e-09
+44,Einbruch zu Beginn,"Barwert Rente zu Lebzeiten, Frau",72701.04843809,72701.04843809342,3.41970007866621e-09
+45,Negative Rendite,"Überleben bis Planende, Frau",0.6026951,0.6026951029208686,2.9208685470294427e-09
+46,Negative Rendite,Rentenbarwertfaktor unisex,25.29275384,25.292753843178023,3.1780231779521273e-09
+47,Negative Rendite,Garantierente,324.60603835,324.6060383491291,-8.708980203664396e-10
+48,Negative Rendite,Letzte Rate,263.21087885,263.21087885244725,2.4472797122143675e-09
+49,Negative Rendite,Restkapital,0.0,0,0.0
+50,Negative Rendite,Summe Auszahlplan,82581.77562292,82581.77562291555,-4.452886059880257e-09
+51,Negative Rendite,Break-even-Alter (0 = keiner),81.0,81,0.0
+52,Negative Rendite,Break-even nur Garantie (0 = keiner),87.0,87,0.0
+53,Negative Rendite,"Barwert Plan zu Lebzeiten, Frau",58839.65132979,58839.65132978575,-4.249159246683121e-09
+54,Negative Rendite,"Barwert Plan Nachlass, Frau",9936.01989118,9936.019891184802,4.802132025361061e-09
+55,Negative Rendite,"Barwert Rente zu Lebzeiten, Frau",72701.04843809,72701.04843809342,3.41970007866621e-09
+56,Vorsprung wechselt,"Überleben bis Planende, Frau",0.6026951,0.6026951029208686,2.9208685470294427e-09
+57,Vorsprung wechselt,Rentenbarwertfaktor unisex,25.29275384,25.292753843178023,3.1780231779521273e-09
+58,Vorsprung wechselt,Garantierente,324.60603835,324.6060383491291,-8.708980203664396e-10
+59,Vorsprung wechselt,Letzte Rate,732.61933091,732.6193309144995,4.499497663346119e-09
+60,Vorsprung wechselt,Restkapital,4653.99991403,4653.99991403279,2.790329745039344e-09
+61,Vorsprung wechselt,Summe Auszahlplan,112097.77852296,112097.77852296163,1.6298145055770874e-09
+62,Vorsprung wechselt,Break-even-Alter (0 = keiner),87.0,87,0.0
+63,Vorsprung wechselt,Break-even nur Garantie (0 = keiner),94.0,94,0.0
+64,Vorsprung wechselt,"Barwert Plan zu Lebzeiten, Frau",71009.85875046,71009.85875045967,-3.346940502524376e-10
+65,Vorsprung wechselt,"Barwert Plan Nachlass, Frau",15290.89163207,15290.891632071905,1.9063008949160576e-09
+66,Vorsprung wechselt,"Barwert Rente zu Lebzeiten, Frau",85985.52624047,85985.52624047238,2.371962182223797e-09
+67,Kein Break-even,"Überleben bis Planende, Frau",0.6026951,0.6026951029208686,2.9208685470294427e-09
+68,Kein Break-even,Rentenbarwertfaktor unisex,25.29275384,25.292753843178023,3.1780231779521273e-09
+69,Kein Break-even,Garantierente,324.60603835,324.6060383491291,-8.708980203664396e-10
+70,Kein Break-even,Letzte Rate,1860.56985106,1860.5698510610282,1.0281837603542954e-09
+71,Kein Break-even,Restkapital,3173.17380274,3173.1738027368383,-3.161858330713585e-09
+72,Kein Break-even,Summe Auszahlplan,219294.96963247,219294.96963247345,3.4633558243513107e-09
+73,Kein Break-even,Break-even-Alter (0 = keiner),0.0,0,0.0
+74,Kein Break-even,Break-even nur Garantie (0 = keiner),0.0,0,0.0
+75,Kein Break-even,"Barwert Plan zu Lebzeiten, Frau",131742.88924935,131742.88924934893,-1.076841726899147e-09
+76,Kein Break-even,"Barwert Plan Nachlass, Frau",23646.89746793,23646.897467928964,-1.0368239600211382e-09
+77,Kein Break-even,"Barwert Rente zu Lebzeiten, Frau",62150.94629083,62150.94629082642,-3.5797711461782455e-09
+78,"Später Start, Garantiezeit","Überleben bis Planende, Frau",0.37246465,0.3724646469511924,-3.048807595273928e-09
+79,"Später Start, Garantiezeit",Rentenbarwertfaktor unisex,23.92784055,23.927840547036727,-2.9632722942096734e-09
+80,"Später Start, Garantiezeit",Garantierente,343.12250651,343.12250651429946,4.299465672374936e-09
+81,"Später Start, Garantiezeit",Letzte Rate,349.30349348,349.30349348432964,4.329649527790025e-09
+82,"Später Start, Garantiezeit",Restkapital,357.38437967,357.3843796719808,1.980822617042577e-09
+83,"Später Start, Garantiezeit",Summe Auszahlplan,153223.42217499,153223.42217499178,1.775333657860756e-09
+84,"Später Start, Garantiezeit",Break-even-Alter (0 = keiner),97.0,97,0.0
+85,"Später Start, Garantiezeit",Break-even nur Garantie (0 = keiner),105.0,105,0.0
+86,"Später Start, Garantiezeit","Barwert Plan zu Lebzeiten, Frau",102647.94822219,102647.9482221852,-4.802132025361061e-09
+87,"Später Start, Garantiezeit","Barwert Plan Nachlass, Frau",31120.19498344,31120.19498344119,1.1896190699189901e-09
+88,"Später Start, Garantiezeit","Barwert Rente zu Lebzeiten, Frau",84221.37701767,84221.37701766894,-1.0622898116707802e-09
+89,Kohortentafel V2,"Überleben bis Planende, Frau",0.64728306,0.6472830586378483,-1.3621517247486281e-09
+90,Kohortentafel V2,Rentenbarwertfaktor unisex,25.29275384,25.292753843178023,3.1780231779521273e-09
+91,Kohortentafel V2,Garantierente,324.60603835,324.6060383491291,-8.708980203664396e-10
+92,Kohortentafel V2,Letzte Rate,724.38774599,724.3877459938259,3.825903149845544e-09
+93,Kohortentafel V2,Restkapital,425.345178,425.34517799923424,-7.657376954739448e-10
+94,Kohortentafel V2,Summe Auszahlplan,129795.22022293,129795.2202229349,4.903995431959629e-09
+95,Kohortentafel V2,Break-even-Alter (0 = keiner),93.0,93,0.0
+96,Kohortentafel V2,Break-even nur Garantie (0 = keiner),99.0,99,0.0
+97,Kohortentafel V2,"Barwert Plan zu Lebzeiten, Frau",86427.5062271,86427.50622710047,4.656612873077393e-10
+98,Kohortentafel V2,"Barwert Plan Nachlass, Frau",13572.4937729,13572.493772898351,-1.648004399612546e-09
+99,Kohortentafel V2,"Barwert Rente zu Lebzeiten, Frau",76645.79200496,76645.79200496376,3.754394128918648e-09
+100,"Kohorte V1, Einbruch zu Beginn","Überleben bis Planende, Frau",0.62113102,0.6211310194720955,-5.279044978934166e-10
+101,"Kohorte V1, Einbruch zu Beginn",Rentenbarwertfaktor unisex,25.29275384,25.292753843178023,3.1780231779521273e-09
+102,"Kohorte V1, Einbruch zu Beginn",Garantierente,324.60603835,324.6060383491291,-8.708980203664396e-10
+103,"Kohorte V1, Einbruch zu Beginn",Letzte Rate,706.71996102,706.7199610186386,-1.361399881716352e-09
+104,"Kohorte V1, Einbruch zu Beginn",Restkapital,773.02472679,773.0247267941302,4.130129127588589e-09
+105,"Kohorte V1, Einbruch zu Beginn",Summe Auszahlplan,108303.6412876,108303.64128759842,-1.57160684466362e-09
+106,"Kohorte V1, Einbruch zu Beginn",Break-even-Alter (0 = keiner),89.0,89,0.0
+107,"Kohorte V1, Einbruch zu Beginn",Break-even nur Garantie (0 = keiner),93.0,93,0.0
+108,"Kohorte V1, Einbruch zu Beginn","Barwert Plan zu Lebzeiten, Frau",70422.65415636,70422.65415636453,4.525645636022091e-09
+109,"Kohorte V1, Einbruch zu Beginn","Barwert Plan Nachlass, Frau",11270.38245507,11270.38245506661,-3.3887772588059306e-09
+110,"Kohorte V1, Einbruch zu Beginn","Barwert Rente zu Lebzeiten, Frau",74836.44417597,74836.4441759741,4.103640094399452e-09
+111,"Kohorte V3, Angebot 110 %, Garantiezeit","Überleben bis Planende, Frau",0.67369846,0.6736984591906654,-8.093345993387402e-10
+112,"Kohorte V3, Angebot 110 %, Garantiezeit",Rentenbarwertfaktor unisex,25.48460693,25.48460693203149,2.031487866815951e-09
+113,"Kohorte V3, Angebot 110 %, Garantiezeit",Garantierente,322.16234082,322.16234081501125,-4.988748969481094e-09
+114,"Kohorte V3, Angebot 110 %, Garantiezeit",Letzte Rate,724.38774599,724.3877459938259,3.825903149845544e-09
+115,"Kohorte V3, Angebot 110 %, Garantiezeit",Restkapital,425.345178,425.34517799923424,-7.657376954739448e-10
+116,"Kohorte V3, Angebot 110 %, Garantiezeit",Summe Auszahlplan,129795.22022293,129795.2202229349,4.903995431959629e-09
+117,"Kohorte V3, Angebot 110 %, Garantiezeit",Break-even-Alter (0 = keiner),92.0,92,0.0
+118,"Kohorte V3, Angebot 110 %, Garantiezeit",Break-even nur Garantie (0 = keiner),99.0,99,0.0
+119,"Kohorte V3, Angebot 110 %, Garantiezeit","Barwert Plan zu Lebzeiten, Frau",87336.50502116,87336.5050211564,-3.6088749766349792e-09
+120,"Kohorte V3, Angebot 110 %, Garantiezeit","Barwert Plan Nachlass, Frau",12663.49497884,12663.49497884243,2.4283508537337184e-09
+121,"Kohorte V3, Angebot 110 %, Garantiezeit","Barwert Rente zu Lebzeiten, Frau",80968.18102905,80968.1810290459,-4.103640094399452e-09
+122,"Kohorte V2, Beginn mit 70 (Jahrgang 1957)","Überleben bis Planende, Frau",0.44390038,0.44390037969735974,-3.026402461969724e-10
+123,"Kohorte V2, Beginn mit 70 (Jahrgang 1957)",Rentenbarwertfaktor unisex,21.28081592,21.280815924075505,4.075506154777031e-09
+124,"Kohorte V2, Beginn mit 70 (Jahrgang 1957)",Garantierente,385.80196611,385.80196611189854,1.898513346532127e-09
+125,"Kohorte V2, Beginn mit 70 (Jahrgang 1957)",Letzte Rate,724.38774599,724.3877459938259,3.825903149845544e-09
+126,"Kohorte V2, Beginn mit 70 (Jahrgang 1957)",Restkapital,425.345178,425.34517799923424,-7.657376954739448e-10
+127,"Kohorte V2, Beginn mit 70 (Jahrgang 1957)",Summe Auszahlplan,129795.22022293,129795.2202229349,4.903995431959629e-09
+128,"Kohorte V2, Beginn mit 70 (Jahrgang 1957)",Break-even-Alter (0 = keiner),94.0,94,0.0
+129,"Kohorte V2, Beginn mit 70 (Jahrgang 1957)",Break-even nur Garantie (0 = keiner),99.0,99,0.0
+130,"Kohorte V2, Beginn mit 70 (Jahrgang 1957)","Barwert Plan zu Lebzeiten, Frau",78366.10720082,78366.10720081664,-3.3614924177527428e-09
+131,"Kohorte V2, Beginn mit 70 (Jahrgang 1957)","Barwert Plan Nachlass, Frau",21633.89279918,21633.89279918225,2.2482709027826786e-09
+132,"Kohorte V2, Beginn mit 70 (Jahrgang 1957)","Barwert Rente zu Lebzeiten, Frau",74931.56245967,74931.56245966606,-3.943569026887417e-09

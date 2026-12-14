@@ -134,20 +134,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Acht Szenarien mit je elf Kennzahlen'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "'Zwölf Szenarien mit je elf Kennzahlen'"
                 }
               }
             }

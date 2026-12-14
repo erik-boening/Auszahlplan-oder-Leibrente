@@ -160,7 +160,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Heutige Sterblichkeit. Sinkt sie um 0,8 % pro Jahr, sind es 64 % statt 60 %.'"
+                  "Value": "'Destatis-Kohortentafel, Variante 2. Spanne V1 bis V3: 62 bis 67 %. Mit heutiger Sterblichkeit (Periodentafel) wären es 60 %.'"
                 }
               }
             },
@@ -205,7 +205,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Heutige Sterblichkeit. Sinkt sie um 0,8 % pro Jahr, sind es 64 % statt 60 %.'"
+                  "Value": "'Destatis-Kohortentafel, Variante 2. Spanne V1 bis V3: 62 bis 67 %. Mit heutiger Sterblichkeit (Periodentafel) wären es 60 %.'"
                 }
               }
             }

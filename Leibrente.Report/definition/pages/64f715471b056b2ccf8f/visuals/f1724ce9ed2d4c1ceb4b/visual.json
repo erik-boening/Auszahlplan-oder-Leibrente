@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "100.000 € ab 65, Auszahlplan bis 85, volle Entnahme, Rate alle drei Jahre neu. 2,5 % Verzinsung nach Kosten, Rechnungszins 1,0 %, Rentenkosten 1,5 %, unisex 50:50, keine Garantiezeit. Paare: beide 65, unabhängige Sterblichkeit. Vor Steuern. Verglichen werden die beiden reinen Formen. Die Mischform (80 % Leibrente, 20 % weiter angelegt) ist nicht enthalten.",
+                    "value": "100.000 € ab 65, Auszahlplan bis 85, volle Entnahme, Rate alle drei Jahre neu. 2,5 % Verzinsung nach Kosten, Rechnungszins 1,0 %, Rentenkosten 1,5 %, unisex 50:50, keine Garantiezeit. Paare: beide 65, unabhängige Sterblichkeit. Bewertung mit der Destatis-Kohortentafel 2026, Variante 2 (Tabelle 12621-0003, Tafel des jeweiligen Geburtsjahrgangs). Leibrente startet mit der Garantierente, die Gesamtrente laut Angebot ist einstellbar. Vor Steuern. Verglichen werden die beiden reinen Formen. Die Mischform (80 % Leibrente, 20 % weiter angelegt) ist nicht enthalten.",
                     "textStyle": {
                       "fontSize": "18pt",
                       "color": "#FFFFFF"
@@ -69,7 +69,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "AltZertG § 1 Abs. 1 ab 2027 (BGBl. 2026 I Nr. 156). Destatis, GENESIS-Tabelle 12621-0001 (dl-de/by-2-0). DAV 2004 R, Aggregattafel. Stiftung Warentest Finanzen 12/2026. Keine Anlageberatung.",
+                    "value": "AltZertG § 1 Abs. 1 ab 2027 (BGBl. 2026 I Nr. 156). Destatis, GENESIS-Tabelle 12621-0001 (dl-de/by-2-0) und 12621-0003, Kohortensterbetafeln 1926 bis 2026 (16.09.2026). DAV 2004 R, Aggregattafel. Stiftung Warentest Finanzen 12/2026. Keine Anlageberatung.",
                     "textStyle": {
                       "fontSize": "18pt",
                       "color": "#FFFFFF"

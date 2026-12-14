@@ -1,0 +1,335 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "4e0a1b2c3d4e5f600002",
+  "position": {
+    "x": 72,
+    "y": 868,
+    "z": 26500,
+    "height": 250,
+    "width": 936,
+    "tabOrder": 26500
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LebenserwartungTafel"
+                    }
+                  },
+                  "Property": "Tafel"
+                }
+              },
+              "queryRef": "LebenserwartungTafel.Tafel",
+              "nativeQueryRef": "Tafel",
+              "displayName": "Sterbetafel"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LebenserwartungTafel"
+                    }
+                  },
+                  "Property": "Lebenserwartung"
+                }
+              },
+              "queryRef": "LebenserwartungTafel.Lebenserwartung",
+              "nativeQueryRef": "Lebenserwartung",
+              "displayName": "Jahre ab 65"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LebenserwartungTafel"
+                    }
+                  },
+                  "Property": "Rente_BW"
+                }
+              },
+              "queryRef": "LebenserwartungTafel.Rente_BW",
+              "nativeQueryRef": "Rente_BW",
+              "displayName": "Leibrente"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LebenserwartungTafel"
+                    }
+                  },
+                  "Property": "Rente_BW_Angebot"
+                }
+              },
+              "queryRef": "LebenserwartungTafel.Rente_BW_Angebot",
+              "nativeQueryRef": "Rente_BW_Angebot",
+              "displayName": "Leibrente 110 %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LebenserwartungTafel"
+                    }
+                  },
+                  "Property": "Plan_BW_Lebzeiten"
+                }
+              },
+              "queryRef": "LebenserwartungTafel.Plan_BW_Lebzeiten",
+              "nativeQueryRef": "Plan_BW_Lebzeiten",
+              "displayName": "Auszahlplan"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LebenserwartungTafel"
+                    }
+                  },
+                  "Property": "Differenz"
+                }
+              },
+              "queryRef": "LebenserwartungTafel.Differenz",
+              "nativeQueryRef": "Differenz",
+              "displayName": "Differenz"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "LebenserwartungTafel"
+                    }
+                  },
+                  "Property": "Differenz_Angebot"
+                }
+              },
+              "queryRef": "LebenserwartungTafel.Differenz_Angebot",
+              "nativeQueryRef": "Differenz_Angebot",
+              "displayName": "Differenz 110 %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "LebenserwartungTafel"
+                  }
+                },
+                "Property": "Tafel"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#12263A'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#12263A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Standard ist die Destatis-Kohortentafel, Variante 2: 22,4 Jahre. Bis v12: Periodentafel mit 21,1 Jahren. Differenz = Leibrente minus Auszahlplan zu Lebzeiten, in Euro. Der Auszahlplan hinterlässt zusätzlich ein Depot.'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#43566A'"
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Standard ist die Destatis-Kohortentafel, Variante 2: 22,4 Jahre. Bis v12: Periodentafel mit 21,1 Jahren. Differenz = Leibrente minus Auszahlplan zu Lebzeiten, in Euro. Der Auszahlplan hinterlässt zusätzlich ein Depot.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
